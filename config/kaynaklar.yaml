@@ -1,0 +1,108 @@
+# TASLAK — kategori ↔ (marka, koleksiyon) eşlemesi. Ekip onaylayana kadar değişebilir.
+# Gerekçe ve açık sorular: docs/kategoriler.md
+#
+# Şikayetvar'da her markanın "koleksiyonları" var (/marka/koleksiyon, ör. /trendyol/iade).
+# Etiket = şikayetin platformdaki koleksiyonu (zayıf etiket; örneklem elle doğrulanacak).
+# Yeni koleksiyon bulmak için:  python -m sikayet.topla kesfet <marka>
+
+hedef_ornek: 600          # kategori başına toplanacak şikayet sayısı (kaynaklara eşit bölünür)
+bekleme_sn: 3.0           # her istek arasında en az bu kadar bekle (+ rastgele 0-1 sn)
+
+kategoriler:
+  kargo_teslimat:
+    ad: Kargo / Teslimat
+    kaynaklar:
+      - yurtici-kargo/teslim
+      - yurtici-kargo/teslim-suresi
+      - yurtici-kargo/sube
+      - aras-kargo/teslim
+      - aras-kargo/kurye
+      - trendyol/teslimat
+      - hepsiburada/teslimat
+
+  iade_iptal:
+    ad: İade / İptal / Değişim
+    kaynaklar:
+      - trendyol/iade
+      - trendyol/degisim
+      - hepsiburada/iade
+      - yemeksepeti/iptal
+      - getir/iade
+
+  fatura_ucretlendirme:
+    ad: Fatura / Ücretlendirme
+    kaynaklar:
+      - turkcell/fatura
+      - vodafone/fatura
+      - vodafone/asim-ucreti
+      - turk-telekom/fatura
+      - superonline/fatura
+      - getir/getirme-ucreti
+
+  musteri_hizmetleri:
+    ad: Müşteri Hizmetleri
+    kaynaklar:
+      - yurtici-kargo/musteri-hizmetleri
+      - trendyol/musteri-hizmetleri
+      # AÇIK: üçüncü bir marka `kesfet` ile aranacak
+
+  teknik_ariza_hizmet:
+    ad: Teknik Arıza / Hizmet Kesintisi (internet, şebeke)
+    kaynaklar:
+      - superonline/ariza
+      - superonline/internet-kesintisi
+      - superonline/hiz
+      - turk-telekom/altyapi
+      - turkcell/sebeke
+
+  urun_ariza_kalite:
+    ad: Ürün Arızası / Kalitesi (cihaz)
+    kaynaklar:
+      - arcelik/camasir-makinesi
+      - arcelik/buzdolabi
+      - arcelik/bulasik-makinesi
+      - samsung/televizyon
+      - samsung/buzdolabi
+      - samsung/camasir-makinesi
+
+  kampanya_indirim:
+    ad: Kampanya / İndirim / Kupon
+    kaynaklar:
+      - trendyol/kampanya
+      - hepsiburada/kupon
+      - yemeksepeti/indirim
+      - getir/kampanya
+      - turkcell/kampanya
+
+  abonelik_taahhut:
+    ad: Abonelik / Taahhüt / Tarife
+    kaynaklar:
+      - turk-telekom/taahhut
+      - vodafone/taahhut
+      - superonline/cayma-bedeli
+      - superonline/taahhut
+      - turkcell/tarife-degisikligi
+
+  hesap_uygulama:
+    ad: Hesap / Üyelik / Uygulama
+    kaynaklar:
+      - trendyol/hesap
+      - hepsiburada/uyelik
+      - yemeksepeti/hesap
+      - yurtici-kargo/uygulama
+
+  odeme_bankacilik:
+    ad: Ödeme / Kart / Bankacılık
+    kaynaklar:
+      - garanti-bbva/kredi-karti
+      - garanti-bbva/harcama-itirazi
+      - vodafone/mobil-odeme
+      - yemeksepeti/odeme
+
+  ulasim_seyahat:
+    ad: Ulaşım / Seyahat (uçuş, bagaj)
+    kaynaklar:
+      - pegasus/rotar
+      - pegasus/ucus-iptali
+      - pegasus/bagaj
+      - pegasus/kayip-esya

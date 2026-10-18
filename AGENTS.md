@@ -18,24 +18,31 @@ Türkçe serbest metinli şikayetleri otomatik sınıflandıran bir NLP sistemi:
 
 ## Stack ve sürümler
 - Python {{sürüm}} · scikit-learn · PyTorch + CUDA · Hugging Face `transformers` / `datasets` · BERTurk (`dbmdz/bert-base-turkish-cased` — {{kesinleşecek}})
-- Ortam: **WSL2 Ubuntu + yerel RTX GPU**. Kod Windows'ta `C:\Projects\lesson-nlp`, WSL'den `/mnt/c/Projects/lesson-nlp` olarak çalıştırılır ({{venv/uv kararı}}).
+- **Veri toplama ve testler:** Windows, Python 3.13, `.venv` (requirements.txt). GPU gerekmez.
+- **Eğitim:** WSL2 Ubuntu + yerel GPU (RTX 3050 Laptop, **4 GB VRAM**). BERTurk-base için fp16, kısa max_len (128–256), küçük batch ve gradient accumulation gerekir. Yetmezse Colab. WSL'deki Python 3.14'te `venv/ensurepip` eksik: `sudo apt install python3.14-venv` gerekli (kullanıcı yapar). {{eğitim ortamı kararı}}
 
 ## Komutlar
 ```bash
-# Ortam kurulumu
-{{komut}}
+# Ortam kurulumu (Windows)
+python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt
 
-# Testler
-{{test komutu}}
+# Testler (ağa çıkmaz; sentetik HTML)
+.venv/Scripts/python -m pytest -q
 
-# Pipeline adımları (ilk dilimlerde netleşir)
-{{veri hazırlama}} · {{baseline eğitimi}} · {{BERTurk eğitimi}} · {{değerlendirme}}
+# Veri toplama (ayrıntı: docs/veri.md) — canlı siteye istek atar
+.venv/Scripts/python -m sikayet.topla kesfet <marka>
+.venv/Scripts/python -m sikayet.topla calistir [--hedef N] [--kategori ...]
+
+# Sonraki adımlar
+{{temizleme/maskeleme}} · {{bölme}} · {{baseline eğitimi}} · {{BERTurk eğitimi}} · {{değerlendirme}}
 ```
 
 ## Veri kuralları (bağlayıcı)
 - **Ham veri, kişisel veri içeren her dosya ve eğitilmiş model ağırlıkları git'e girmez** (`data/`, `models/` `.gitignore`'da). Repoda yalnızca toplama/hazırlama yöntemi ve kodu belgelenir.
 - Kişisel veri temizliği (isim, telefon, e-posta, TC no, sipariş/takip no, adres) modele girmeden önce tek bir fonksiyonda yapılır ve testlidir.
 - Veri kaynağının lisansı / kullanım koşulları `docs/veri.md`'de kaynağıyla yazılır; koşulları kontrol edilmemiş siteden otomatik veri çekilmez.
+- Toplayıcı robots.txt'ye uyar ve fail-closed çalışır; bekleme süresi 3 sn'nin altına indirilmez, paralel istek atılmaz.
+- Testler canlı siteye istek atmaz; yalnızca sentetik HTML kullanılır. Gerçek sayfa HTML'i fixture olarak repoya konmaz, çünkü kişi verisi içerir.
 - Train/val/test bölünmesi **bir kez**, sabit seed ile, stratified yapılır ve kaydedilir; iki yöntem aynı test kümesini kullanır. Test kümesi model seçimi/ayarı için kullanılmaz (yalnızca val).
 - Yinelenen/çok benzer metinler bölünmeden önce temizlenir (train↔test sızıntısı).
 
