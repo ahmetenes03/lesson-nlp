@@ -1,0 +1,34 @@
+# Sırlar ve yerel ortam
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.claude/acceptance-unlocked
+
+# Veri ve modeller — ASLA repoya girmez (ham veri + kişisel veri + ağırlıklar)
+/data/
+/models/
+/outputs/
+*.ckpt
+*.safetensors
+*.bin
+*.pt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Deney takibi
+wandb/
+mlruns/
+
+# İşletim sistemi / editör
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
