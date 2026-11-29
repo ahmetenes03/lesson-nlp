@@ -7,6 +7,8 @@
 - Test yalnızca en sonda bir kez tahmin edilir. Çıktı biçimi TF-IDF ile aynı → `sikayet.degerlendir`.
 - CPU'da çalışır (GPU yoksa). Model sürümü (HF commit) metriklere yazılır.
 - Kesme: uzun metinlerde baştan (max_len-2) token alınır; kesilen metin oranı raporlanır.
+- Seçilen epoch'un modeli ve tokenizer'ı models/berturk_<alan>/ altına kaydedilir (git'e girmez);
+  yüklemek: `AutoModelForSequenceClassification.from_pretrained("models/berturk_metin_markasiz")`, sınıflar config.id2label'da.
 """
 from __future__ import annotations
 
@@ -76,7 +78,8 @@ def main(argv=None) -> int:
     s2i = {s: i for i, s in enumerate(siniflar)}
 
     tok = AutoTokenizer.from_pretrained(MODEL)
-    model = AutoModelForSequenceClassification.from_pretrained(MODEL, num_labels=len(siniflar))
+    model = AutoModelForSequenceClassification.from_pretrained(
+        MODEL, num_labels=len(siniflar), id2label=dict(enumerate(siniflar)), label2id=s2i)
     surum = getattr(model.config, "_commit_hash", None)
     if not surum:  # transformers 5'te config'e yazılmıyor; önbellekteki snapshot klasörünün adı commit'tir
         from huggingface_hub import try_to_load_from_cache
@@ -137,6 +140,11 @@ def main(argv=None) -> int:
         for r, p, o in zip(te, tahmin, olas):
             f.write(json.dumps({"id": r["id"], "tahmin": p, "olasilik": dict(zip(siniflar, map(float, o)))},
                                ensure_ascii=False) + "\n")
+    if not a.limit:  # duman testinde kaydetme
+        kayit = Path(f"models/berturk_{a.alan}")
+        model.save_pretrained(kayit)
+        tok.save_pretrained(kayit)
+        print(f"model kaydedildi: {kayit}", flush=True)
     print(f"bitti: seçilen epoch {sonuc['secilen_epoch']}, test makro F1 (zayıf) = {sonuc['test_zayif']['makro_f1']:.4f}, "
           f"toplam {sonuc['egitim_dk']} dk", flush=True)
     return 0

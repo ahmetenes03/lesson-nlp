@@ -5,7 +5,8 @@
 - Eğitim: train bölümü. `--etiket zayif` → koleksiyondan türeyen zayıf etiket;
   `--etiket yz` → YZ taslak etiketleri (yalnızca dev'de var; o durumda dev'de çapraz doğrulama).
 - C değeri dev'de seçilir; test yalnızca en sonda bir kez puanlanır.
-- Çıktı: outputs/tfidf_<alan>/ altında metrikler ve test tahminleri.
+- Çıktı: outputs/tfidf_<alan>/ altında metrikler ve test tahminleri;
+  eğitilmiş model models/tfidf_<alan>/model.joblib (git'e girmez). Yüklemek: `model_yukle(alan)`.
 """
 from __future__ import annotations
 
@@ -14,6 +15,7 @@ import json
 import time
 from pathlib import Path
 
+import joblib
 from scipy.sparse import hstack
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -48,6 +50,16 @@ class TfidfLR:
     @property
     def siniflar(self):
         return list(self.lr.classes_)
+
+
+def model_kaydet(model: TfidfLR, yol: Path) -> None:
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(model, yol)
+
+
+def model_yukle(alan: str = "metin_markasiz", yol: Path | None = None) -> TfidfLR:
+    """Kaydedilmiş modeli yükler (yeniden eğitmeden tahmin için). Yalnızca kendi ürettiğimiz dosyayı açın."""
+    return joblib.load(yol or Path(f"models/tfidf_{alan}/model.joblib"))
 
 
 def yukle(yol: Path = Path("data/processed/veri.jsonl")) -> list[dict]:
@@ -91,6 +103,7 @@ def main(argv=None) -> int:
         for r, p, o in zip(te, tahmin, olasilik):
             f.write(json.dumps({"id": r["id"], "tahmin": p,
                                 "olasilik": dict(zip(model.siniflar, map(float, o)))}, ensure_ascii=False) + "\n")
+    model_kaydet(model, Path(f"models/tfidf_{a.alan}/model.joblib"))
     print(f"seçilen C={C}; eğitim {sure:.1f} sn; test makro F1 (zayıf etiket) = {sonuc['test_zayif']['makro_f1']:.4f}")
     return 0
 

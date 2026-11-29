@@ -71,3 +71,13 @@ def test_hazirla_maskeler_ve_alanlari_doldurur():
     assert all("0532" not in r["metin"] and "[TELEFON]" in r["metin"] for r in v)
     assert all("Trendyol" in r["metin"] and "Trendyol" not in r["metin_markasiz"] for r in v)
     assert {r["bolum"] for r in v} <= {"train", "dev", "test"}
+
+
+def test_tfidf_model_kaydet_yukle_ayni_tahmin(tmp_path):
+    from sikayet.model_tfidf import TfidfLR, model_kaydet, model_yukle
+    metin = ["kargo gelmedi kurye yok", "kargo gecikti şube kapalı", "fatura yüksek geldi ücret",
+             "faturama ücret yansıdı", "kargo kayboldu takip yok", "fatura ücreti fazla"]
+    m = TfidfLR(1.0).fit(metin, ["k", "k", "f", "f", "k", "f"])
+    yol = tmp_path / "m" / "model.joblib"
+    model_kaydet(m, yol)
+    assert model_yukle(yol=yol).predict(metin) == m.predict(metin)
