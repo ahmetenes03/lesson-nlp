@@ -21,6 +21,9 @@ from sikayet.maske import maskele_kisisel, maskele_marka
     ("Kargo takip numaram 9070 8474 2951'dir.", "Kargo takip numaram [NO]'dir."),
     ("harcama itiraz numaram 1295887, kartım", "harcama itiraz numaram [NO], kartım"),
     ("provizyon numarası 882551 ve", "provizyon numarası [NO] ve"),
+    ("adresim e**********@gmail.com’dur.", "adresim [EPOSTA]’dur."),
+    ("Hesabım k***@hotmail.com adresine", "Hesabım [EPOSTA] adresine"),
+    ("adresim K**@Yandex. Az, kayıtlı", "adresim [EPOSTA], kayıtlı"),
 ])
 def test_kisisel_veri_maskelenir(girdi, beklenen):
     assert maskele_kisisel(girdi) == beklenen
@@ -49,6 +52,7 @@ def test_tarih_tutar_saat_korunur(korunur):
     ("Yemekpay adı altında kesinti", "[MARKA] adı altında kesinti"),
     ("Yapı Kredi kartımla ödedim", "[MARKA] kartımla ödedim"),
     ("Türkcell ev internetim", "[MARKA] ev internetim"),
+    ("TTNET’in otomatik ödeme talimatı", "[MARKA] otomatik ödeme talimatı"),
 ])
 def test_marka_maskelenir(girdi, beklenen):
     assert maskele_marka(girdi) == beklenen

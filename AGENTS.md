@@ -42,6 +42,8 @@ python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt
 .venv/Scripts/python -m sikayet.deney_marka
 .venv/Scripts/python -m sikayet.model_berturk --alan metin_markasiz --epoch 3   # CPU, ~3 saat
 .venv/Scripts/python -m sikayet.karsilastir          # TF-IDF ↔ BERTurk
+.venv/Scripts/python -m sikayet.insan ornekle          # kör insan doğrulama örneklemi (Excel, data/etiket/insan/)
+.venv/Scripts/python -m sikayet.insan uyum <dolu.xlsx> [ikinci.xlsx]   # insan–YZ ve insan–insan κ
 ```
 
 - Bölme `data/processed/bolum.json` ile dondurulmuştur; silinmez, yeniden üretilmez (docs/kararlar.md K-3).

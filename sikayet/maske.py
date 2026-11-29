@@ -9,7 +9,9 @@ import re
 
 # Sıra önemli: geniş kalıplar (e-posta, URL, IBAN) dar kalıplardan (rakam dizileri) önce.
 _PII = [
-    ("[EPOSTA]", re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")),
+    # Yıldızlı yazım da: sitenin yarı maskelediği adresler (e*****@gmail.com) tamamen maskelenir.
+    # Alan adında boşluklu yazım da ("K**@Yandex. Az") yakalanır.
+    ("[EPOSTA]", re.compile(r"(?<![\w.+*-])[\w.+*-]+@[\w-]+(?:\.\s?[\w-]+)+\b")),
     ("[URL]", re.compile(r"\b(?:https?://|www\.)\S+", re.IGNORECASE)),
     ("[IBAN]", re.compile(r"\bTR\s?\d{2}(?:\s?\d{4}){5}\s?\d{2}\b", re.IGNORECASE)),
     ("[KART]", re.compile(r"\b\d{4}[ -]\d{4}[ -]\d{4}[ -]\d{4}\b")),
@@ -64,6 +66,7 @@ MARKALAR = [
     r"t[üu]rkcell", r"ypro", r"y\s?pro(?=\W)", r"hepsi\s?pay", r"hepsıpay", r"yemek\s?pay", r"masterpass",
     r"papara", r"yap[ıi]\s?kredi", r"akbank", r"ziraat(?:\s?bankas[ıi])?", r"vak[ıi]f\s?bank",
     r"i̇?[şs]\s?bankas[ıi]", r"qnb(?:\s?finansbank)?", r"enpara", r"fibabanka", r"denizbank", r"halkbank",
+    r"ttnet",  # Türk Telekom alt markası (örneklem kontrolünde 23 kayıtta açık kaldığı görüldü)
 ]
 _MARKA_RX = re.compile(
     r"\b(?:" + "|".join(MARKALAR) + r")\w*(?:['’]\w+)?", re.IGNORECASE

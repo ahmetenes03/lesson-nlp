@@ -31,12 +31,12 @@ Eğitim: train, zayıf etiket. C dev'de seçildi (iki varyantta da C=16). Test b
 
 | Metin | Zayıf etikete göre makro F1 | YZ etiketine göre makro F1 (10 sınıf) | YZ, 11 sınıf | YZ doğruluk (11) |
 |---|---|---|---|---|
-| **Marka maskeli (ana)** | 0,852 | **0,819** | 0,738 | 0,813 |
-| Marka açık | **0,873** | 0,811 | 0,731 | 0,804 |
+| **Marka maskeli (ana)** | 0,849 | **0,819** | 0,738 | 0,813 |
+| Marka açık (C=8) | **0,874** | 0,814 | 0,734 | 0,806 |
 
-**Bulgu 1 — değerlendirme etiketi sonucu değiştiriyor.** Aynı tahminler zayıf etikete göre 0,852, YZ etiketine göre 0,819 makro F1 alıyor.
+**Bulgu 1 — değerlendirme etiketi sonucu değiştiriyor.** Aynı tahminler zayıf etikete göre 0,849, YZ etiketine göre 0,819 makro F1 alıyor.
 
-**Bulgu 2 — marka kısayolu.** Marka adları açıkken model zayıf etikete göre daha iyi (+2,1 puan), ama gerçek konuya göre daha kötü (−0,8 puan). Model marka adından kaynağı tahmin etmeyi öğreniyor. Bu, kısayol öğrenme literatürünün (Geirhos vd., 2020) bu veride görülen bir örneği.
+**Bulgu 2 — marka kısayolu.** Marka adları açıkken model zayıf etikete göre daha iyi (+2,5 puan), ama gerçek konuya göre daha kötü (−0,5 puan). Model marka adından kaynağı tahmin etmeyi öğreniyor. Bu, kısayol öğrenme literatürünün (Geirhos vd., 2020) bu veride görülen bir örneği.
 
 **Bulgu 3 — müşteri hizmetleri.** Bu sınıfın eğitimde zayıf etiketi olmadığı için model onu hiç tahmin edemiyor (F1 = 0; testte 16 kayıt). 11 sınıflı skorun 10 sınıflıdan düşük olmasının nedeni bu.
 
@@ -49,32 +49,34 @@ Eğitim: train, zayıf etiket. C dev'de seçildi (iki varyantta da C=16). Test b
 | urun_ariza_kalite | 0,955 | 0,853 (108) |
 | kampanya_indirim | 0,809 | 0,805 (70) |
 | abonelik_taahhut | 0,832 | 0,785 (118) |
-| odeme_bankacilik | 0,816 | 0,753 (78) |
-| hesap_uygulama | 0,811 | 0,722 (67) |
+| odeme_bankacilik | 0,807 | 0,756 (78) |
+| hesap_uygulama | 0,803 | 0,727 (67) |
 | fatura_ucretlendirme | 0,805 | 0,685 (69) |
-| iade_iptal | 0,718 | 0,670 (104) |
+| iade_iptal | 0,712 | 0,664 (104) |
 | musteri_hizmetleri | — | 0,000 (16) |
 
 **En çok karışan çiftler** (gerçek → tahmin, YZ etiketine göre):
 - ürün arızası → iade: 22
 - iade → kampanya: 14
 - abonelik → fatura: 14
-- ödeme → hesap: 12
+- ödeme → hesap: 11
 - hesap → ödeme: 8
 
 ## 3b. Konu sınıflandırma — BERTurk ince ayarı
 Model `dbmdz/bert-base-turkish-cased` (HF commit `b6e1de16`). TF-IDF ile aynı eğitim verisi kullanıldı: train, zayıf etiket, marka maskeli gövde, bozuk kayıtlar hariç (n=4.342). Ayarlar: max_len 256 (baştan kesme), batch 16, lr 3e-5, AdamW, %10 ısınma, 3 epoch, seed 42. Eğitim CPU'da yapıldı ve 174 dakika sürdü. En iyi epoch dev'deki zayıf etiket makro F1'ine göre seçildi: epoch 1–3 için 0,830 / 0,859 / 0,862, seçilen epoch 3. Test bir kez puanlandı.
 
+> **Sürüm notu:** BERTurk, 127 metinde maskeleme düzeltmesinden (K-10: yıldızlı e-posta, TTNET) önceki metinlerle eğitildi; yeniden eğitilmedi. TF-IDF sayıları düzeltilmiş metinlerle. Düzeltme öncesi TF-IDF ile karşılaştırma da aynı sonucu veriyordu (46'ya 22, p = 0,005).
+
 | Model (marka maskeli) | Zayıf etikete göre makro F1 | YZ etiketine göre makro F1 (10 sınıf) | YZ, 11 sınıf | YZ doğruluk (11) |
 |---|---|---|---|---|
-| TF-IDF + LR | 0,852 | **0,819** | **0,738** | **0,813** |
+| TF-IDF + LR | 0,849 | **0,819** | **0,738** | **0,813** |
 | BERTurk | **0,857** | 0,792 | 0,713 | 0,787 |
 
-**Bulgu 4 — BERTurk zayıf etikete daha iyi uyuyor, gerçek konuya daha kötü.** YZ etiketine göre 10 sınıflı test kümesinde (n=929) TF-IDF 768 kaydı, BERTurk 744 kaydı doğru biliyor. Yalnızca TF-IDF'in doğru bildiği 46 kayıt, yalnızca BERTurk'ün doğru bildiği 22 kayıt var. Fark anlamlı: McNemar kesin testi p = 0,005. İki model kayıtların %90'ında aynı tahmini veriyor.
+**Bulgu 4 — BERTurk zayıf etikete daha iyi uyuyor, gerçek konuya daha kötü.** YZ etiketine göre 10 sınıflı test kümesinde (n=929) TF-IDF 768 kaydı, BERTurk 744 kaydı doğru biliyor. Yalnızca TF-IDF'in doğru bildiği 47 kayıt, yalnızca BERTurk'ün doğru bildiği 23 kayıt var. Fark anlamlı: McNemar kesin testi p = 0,006. İki model kayıtların %90'ında aynı tahmini veriyor.
 
 **Neden: gürültüyü ezberleme.** Zayıf etiketin YZ etiketinden farklı olduğu 205 test kaydına bakıldı.
-- BERTurk bu kayıtların 118'inde zayıf (yanlış) etiketi tekrar ediyor; TF-IDF 100'ünde.
-- Zayıf etiketin YZ etiketiyle aynı olduğu 717 kayıtta da TF-IDF önde: 687'ye karşı 678.
+- BERTurk bu kayıtların 118'inde zayıf (yanlış) etiketi tekrar ediyor; TF-IDF 99'unda.
+- Zayıf etiketin YZ etiketiyle aynı olduğu 717 kayıtta da TF-IDF önde: 686'ya karşı 678.
 
 Yani daha güçlü model, eğitimdeki koleksiyon gürültüsünü daha çok öğreniyor. Bu, literatürle uyumlu: derin ağlar gürültülü etiketleri ezberleyebilir (Song vd., 2023) ve BERT'te gürültü etkisi her zaman kendiliğinden kaybolmaz (Zhu vd., 2022). Şikayet önceliklendirmede de TF-IDF + LR, BERT'e yetişmişti (Blümel ve Zaki, 2022).
 
@@ -88,10 +90,10 @@ Yani daha güçlü model, eğitimdeki koleksiyon gürültüsünü daha çok öğ
 | urun_ariza_kalite (108) | 0,853 | 0,840 |
 | kampanya_indirim (70) | 0,805 | 0,777 |
 | abonelik_taahhut (118) | 0,785 | 0,752 |
-| odeme_bankacilik (78) | 0,753 | 0,730 |
-| hesap_uygulama (67) | 0,722 | 0,690 |
+| odeme_bankacilik (78) | 0,756 | 0,730 |
+| hesap_uygulama (67) | 0,727 | 0,690 |
 | fatura_ucretlendirme (69) | 0,685 | 0,611 |
-| iade_iptal (104) | 0,670 | 0,648 |
+| iade_iptal (104) | 0,664 | 0,648 |
 | musteri_hizmetleri (16) | 0,000 | 0,000 |
 
 **Sınırlar:**
@@ -111,7 +113,7 @@ Hepsiburada, Vodafone ve Aras Kargo eğitimden tamamen çıkarıldı (eğitim 4.
 - Gerçek konuda (YZ etiketi) yeni markaya geçiş kaybı küçük: doğrulukta −1,4 puan.
 - Zayıf etikete göre kayıp −9 puan görünüyor. Bunun büyük kısmı, zayıf etiketin kendisinin kaynağa ve markaya bağlı olmasından geliyor.
 - Makro F1, 144 kayıt ve az örnekli sınıflar yüzünden oynak; doğruluk daha güvenilir bir gösterge.
-- Marka açık metinde YZ doğruluğu değişmiyor (0,840 → 0,840), zayıf makro F1 ise 0,886 → 0,781 düşüyor.
+- Marka açık metinde YZ doğruluğu 0,847 → 0,826, zayıf makro F1 0,887 → 0,768 düşüyor.
 
 ## 5. Aciliyet (test, belirsizler hariç n=938, acil oranı %12,3)
 Eğitim: dev'deki YZ aciliyet etiketleri (n=934). C ve karar eşiği dev içinde 5 katlı çapraz doğrulamayla seçildi.
@@ -119,8 +121,8 @@ Eğitim: dev'deki YZ aciliyet etiketleri (n=934). C ve karar eşiği dev içinde
 | Yöntem | Ortalama kesinlik (AP) | Kesinlik | Duyarlılık | F1 | TP / FP / FN |
 |---|---|---|---|---|---|
 | Rastgele taban | 0,123 | — | — | — | — |
-| Konuya dayalı kural (tahmin edilen konunun acil oranı) | 0,204 | 0,220 | 0,304 | 0,255 | 35 / 124 / 80 |
-| **TF-IDF + LR (metin)** | **0,573** | 0,648 | 0,496 | **0,562** | 57 / 31 / 58 |
+| Konuya dayalı kural (tahmin edilen konunun acil oranı) | 0,202 | 0,217 | 0,304 | 0,254 | 35 / 126 / 80 |
+| **TF-IDF + LR (metin)** | **0,566** | 0,640 | 0,478 | **0,547** | 55 / 31 / 60 |
 
 **Bulgu 4 — aciliyet konunun ötesinde metinde taşınıyor.** Metin modeli, "konuya bakıp acil deme" kuralının yaklaşık 2,8 katı AP alıyor.
 - Dev'de konuya göre acil oranları: ödeme %33,8, fatura %18,8, teknik %13,5 … iade %0,8, müşteri hizmetleri %0.
@@ -145,7 +147,7 @@ Hata analizi, alt marka maskelemesi eklenmeden önceki model sürümünün tahmi
 ## 7. Bekleyenler
 - **BERTurk ek deneyleri (isteğe bağlı):** marka açık varyant, görülmemiş marka testi, dev YZ etiketiyle epoch seçimi. Her biri CPU'da yaklaşık 3 saat sürüyor.
 - **Hata analizi BERTurk için:** iki modelin ayrıştığı 68 kayıt incelenebilir.
-- **İnsan doğrulaması:** YZ taslak etiketlerinin bir örneklemi ekip tarafından kör olarak etiketlenmeli ve insan–YZ uyumu raporlanmalı.
+- **İnsan doğrulaması:** 200 kayıtlık kör örneklem hazır: `data/etiket/insan/ornek_200.xlsx` (`sikayet.insan ornekle`, seed 42, YZ konusuna göre katmanlı). Doldurulunca `sikayet.insan uyum` insan–YZ uyumunu hesaplar.
 
 ## Yeniden üretmek için
 ```bash

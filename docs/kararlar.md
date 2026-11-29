@@ -48,3 +48,8 @@
 - **Karar:** BERTurk ince ayarı Windows `.venv`'de, torch'un CPU sürümüyle yapıldı (kullanıcı seçimi: "Yerelde CPU ile"). 3 epoch 174 dakika sürdü. `regex` paketi 2025.11.3 sürümüne sabitlendi.
 - **Neden:** WSL'de venv kurulumu kullanıcı işlemi bekliyordu; CPU eğitimi tek gecede bitiyor. `regex` paketinin daha yeni sürümünün DLL'i Windows Uygulama Denetimi tarafından engellendi. Güvenlik ayarı değiştirilmedi.
 - **Reddedilen:** Uygulama Denetimini kapatmak; Colab (veriyi dışarı taşımak gerekirdi).
+
+## K-10 · 2026-11-29 · Yıldızlı e-posta ve TTNET maskelenir; BERTurk yeniden eğitilmedi
+- **Karar:** İnsan doğrulama örneklemi kontrol edilirken sitenin yarı maskelediği e-postaların (`e*****@gmail.com`, 89 kayıt; ilk harf ve alan adı açık) ve TTNET marka adının (23 kayıt) açık kaldığı görüldü. İkisi de maskeleme fonksiyonuna testleriyle eklendi. Veri yeniden üretildi (127 metin değişti, bölme değişmedi). TF-IDF, aciliyet ve marka deneyleri yeniden çalıştırıldı; sayılar en fazla 1,5 puan değişti, bulguların hiçbiri değişmedi.
+- **Neden:** Kişisel veri, ekip içinde paylaşılacak dosyaya girmemeli; marka adı kısayol oluşturur.
+- **Sınır:** BERTurk düzeltme öncesi metinlerle eğitildi (kullanıcı kararı: 3 saatlik yeniden eğitime gerek yok). Fark 127 metindeki e-posta/TTNET parçalarıyla sınırlı.
