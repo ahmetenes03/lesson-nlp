@@ -27,7 +27,10 @@ LISTE = (
 )
 
 
-def detay_html(paragraflar, koleksiyon="teslim", ld=True, ld_metin="kesik metin", once_benzer=False):
+def detay_html(paragraflar, koleksiyon="teslim", ld=True, ld_metin=None, once_benzer=False):
+    # Gerçek sitede JSON-LD "text" alanı gövdenin kesik başıdır.
+    if ld_metin is None:
+        ld_metin = paragraflar[0][:30] if paragraflar and paragraflar[0].strip() else ""
     ld_json = {
         "@type": "WebPage",
         "mainEntity": {
@@ -98,6 +101,12 @@ def test_detay_govde_ld_kesik_metniyle_eslesen_bloktan_alinir():
 def test_detay_koleksiyonsuz_breadcrumb_markayi_koleksiyon_sanmaz():
     d = sv.sikayet_detay(detay_html(["Metin."], koleksiyon=None))
     assert d["marka"] == "ornek-kargo" and d["koleksiyon"] == ""
+
+
+def test_detay_ld_metni_hicbir_blokla_eslesmezse_none():
+    # Gövde yok, yalnızca "benzer şikayetler" önizlemesi var → yanlış metin almak yerine None.
+    html = detay_html([], ld_metin="Asıl şikayet metni burada başlıyor ve", once_benzer=True)
+    assert sv.sikayet_detay(html) is None
 
 
 def test_detay_kullanici_bilgisi_icermez():

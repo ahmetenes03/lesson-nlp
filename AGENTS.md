@@ -33,9 +33,18 @@ python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt
 .venv/Scripts/python -m sikayet.topla kesfet <marka>
 .venv/Scripts/python -m sikayet.topla calistir [--hedef N] [--kategori ...]
 
-# Sonraki adımlar
-{{temizleme/maskeleme}} · {{bölme}} · {{baseline eğitimi}} · {{BERTurk eğitimi}} · {{değerlendirme}}
+# Veri hazırlama → modeller → değerlendirme (sıra ve ayrıntı: docs/sonuclar.md "Yeniden üretmek için")
+.venv/Scripts/python -m sikayet.hazirla              # maskeleme, tekrar grupları, DONDURULMUŞ bölme
+.venv/Scripts/python -m sikayet.model_tfidf --alan metin_markasiz
+.venv/Scripts/python -m sikayet.etiket uyum|birlestir
+.venv/Scripts/python -m sikayet.degerlendir outputs/<model>
+.venv/Scripts/python -m sikayet.aciliyet
+.venv/Scripts/python -m sikayet.deney_marka
+# BERTurk: {{henüz yok — torch kurulumu kullanıcı kararı bekliyor}}
 ```
+
+- Bölme `data/processed/bolum.json` ile dondurulmuştur; silinmez, yeniden üretilmez (docs/kararlar.md K-3).
+- Dev/test etiketleri **YZ taslak etiketidir**, insan etiketi diye sunulmaz (K-6). Yönerge: `docs/etiketleme-yonergesi.md`.
 
 ## Veri kuralları (bağlayıcı)
 - **Ham veri, kişisel veri içeren her dosya ve eğitilmiş model ağırlıkları git'e girmez** (`data/`, `models/` `.gitignore`'da). Repoda yalnızca toplama/hazırlama yöntemi ve kodu belgelenir.

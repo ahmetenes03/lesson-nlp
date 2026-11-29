@@ -83,10 +83,12 @@ def sikayet_detay(html: str) -> dict | None:
     if not bloklar:
         return None
     on_ek = " ".join(str(ana.get("text", "")).split())[:40]
-    govde = next(
-        (b for b in bloklar if on_ek and " ".join(b.get_text(" ").split()).startswith(on_ek)),
-        bloklar[0],
-    )
+    eslesen = [b for b in bloklar if on_ek and " ".join(b.get_text(" ").split()).startswith(on_ek)]
+    if on_ek and not eslesen:
+        # JSON-LD metni var ama hiçbir blokla eşleşmiyor: gövde bulunamadı. İlk <p>'li bloğa düşmek
+        # "benzer şikayetler" önizlemelerini şikayet sanmaya yol açıyordu (2026-11-29: 55 kayıt).
+        return None
+    govde = eslesen[0] if eslesen else bloklar[0]
     # Paragraf içi boşluk/satır sonu tek boşluğa indirilir; paragraf sınırı "\n\n" ile korunur.
     paragraflar = [" ".join(p.get_text(" ").split()) for p in govde.find_all("p")]
     metin = "\n\n".join(p for p in paragraflar if p)
