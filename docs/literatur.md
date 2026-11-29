@@ -5,10 +5,10 @@
 
 ## Kısa sonuç
 - **Projenin yönü korunabilir.** Hem konu sınıflandırma hem öncelik/aciliyet tahmini için Türkiye'de emsaller var. Ancak incelenen hiçbir çalışma şu dört unsuru birlikte ele almıyor:
-  1. çok sektörlü Şikayetvar metinleri,
-  2. koleksiyondan türeyen zayıf konu etiketleri ile insan etiketlerinin karşılaştırılması,
-  3. her metne yazılı bir yönergeyle ayrı ayrı verilen acil/normal kararı,
-  4. TF-IDF ile BERTurk'ün aynı test kümesinde karşılaştırılması.
+    1. çok sektörlü Şikayetvar metinleri,
+    2. koleksiyondan türeyen zayıf konu etiketleri ile insan etiketlerinin karşılaştırılması,
+    3. her metne yazılı bir yönergeyle ayrı ayrı verilen acil/normal kararı,
+    4. TF-IDF ile BERTurk'ün aynı test kümesinde karşılaştırılması.
 - **En doğrudan emsal:** Koruyan ve Ekeryılmaz (2022). Aynı platformda (Şikayetvar) konu sınıflandırması yapılmış; en iyi yöntem Lojistik Regresyon, doğruluk %80.
 - **Öncelik/aciliyet Türkçede çalışılmış ama farklı biçimde.** Banka bildirimlerinde (Akgümüş ve Boyacı, 2023) ve şirket içi yardım masası kayıtlarında (Türkmenoğlu, 2023) öncelik tahmin edilmiş. Bu çalışmalarda öncelik etiketi kurumun kendi kayıtlarından geliyor. Bizim projede ise ekip her metne aynı yönergeyi uyguluyor. *(Önceki taslaktaki "Türkçe aciliyet için hakemli çalışma yok" ifadesi yanlıştı ve düzeltildi.)*
 - **"Acil" tanımı çalışmadan çalışmaya değişiyor.** Bazı çalışmalarda öncelik duygu ve konudan, bazılarında anahtar kelime kurallarından, bazılarında ise çok ölçütlü ağırlıklandırmadan türetiliyor. Bu yüzden başka çalışmaların skorları bizim için geçme eşiği değildir.
@@ -62,69 +62,69 @@ Aynı şikayet, kullanılan ölçüte göre farklı öncelik alabilir. Bu yüzde
 - ★ **BERT** (Devlin, Chang, Lee ve Toutanova, 2019): Etiketsiz metinden çift yönlü temsiller öğrenir. Göreve uyarlamak için yalnızca bir ek çıktı katmanıyla ince ayar yeterlidir.
 - ★ **BERTurk** (Schweter, 2020): Projede kullanılan model (`dbmdz/bert-base-turkish-cased`). Atıf Zenodo kaydına yapılır; bu kayıt bir makale değil, model kaydı.
 - **İnce ayar pratikleri:**
-  - Sun, Qiu, Xu ve Huang (2019): BERT'in metin sınıflandırma için ince ayarını sistematik olarak inceledi. *(Ön baskı.)*
-  - Yildirim (2024): BERTurk'ü ince ayarlayarak Türkçe NER, duygu analizi, soru yanıtlama ve metin sınıflandırmada mevcut başlangıç yöntemlerini geçtiğini bildirdi. *(Ön baskı.)*
+    - Sun, Qiu, Xu ve Huang (2019): BERT'in metin sınıflandırma için ince ayarını sistematik olarak inceledi. *(Ön baskı.)*
+    - Yildirim (2024): BERTurk'ü ince ayarlayarak Türkçe NER, duygu analizi, soru yanıtlama ve metin sınıflandırmada mevcut başlangıç yöntemlerini geçtiğini bildirdi. *(Ön baskı.)*
 - **Türkçe kısa metinlerde karşılaştırmalar:**
-  - Şahinuç, Toraman ve Koç (2021): Tweet konu tespitinde ağırlıklı F1 0,807–0,854 aralığında; en yüksek BERTurk.
-  - Öztürk, Yılmaz ve Köksal (2023): Türkçe hata raporlarında en iyi model BERTurk.
-  - Kavi (2021): Türkçe metin sınıflandırmada en iyi önceden eğitilmiş transformer; model adı belirtilmiyor. *(Ön baskı.)*
-  - Marangoz (2023), tez: Türkçe duygu analizinde TF-IDF klasik yöntemlerle en iyi sonucu verdi.
+    - Şahinuç, Toraman ve Koç (2021): Tweet konu tespitinde ağırlıklı F1 0,807–0,854 aralığında; en yüksek BERTurk.
+    - Öztürk, Yılmaz ve Köksal (2023): Türkçe hata raporlarında en iyi model BERTurk.
+    - Kavi (2021): Türkçe metin sınıflandırmada en iyi önceden eğitilmiş transformer; model adı belirtilmiyor. *(Ön baskı.)*
+    - Marangoz (2023), tez: Türkçe duygu analizinde TF-IDF klasik yöntemlerle en iyi sonucu verdi.
 - **Basit yöntemlerin gücü:**
-  - ★ Blümel ve Zaki (2022): Şikayet önceliklendirmede önceden eğitilmiş BERT ile TF-IDF + Lojistik Regresyon **aynı** en yüksek makro F1'e (%67) ulaştı; derin öğrenme daha fazla hesaplama gerektirdi.
-  - Wang ve Manning (2012): n-gram tabanlı basit yöntemlerin güçlü başlangıç noktaları olduğunu savunur.
+    - ★ Blümel ve Zaki (2022): Şikayet önceliklendirmede önceden eğitilmiş BERT ile TF-IDF + Lojistik Regresyon **aynı** en yüksek makro F1'e (%67) ulaştı; derin öğrenme daha fazla hesaplama gerektirdi.
+    - Wang ve Manning (2012): n-gram tabanlı basit yöntemlerin güçlü başlangıç noktaları olduğunu savunur.
 
-  Bu iki bulgu, baseline'ımızı ciddiye almamızın gerekçesi.
+    Bu iki bulgu, baseline'ımızı ciddiye almamızın gerekçesi.
 - **Türkçede tokenization:**
-  - Keren, Avinari, Tsarfaty ve Levy (2022): Anlamsal görevlerde alt kelime modelleri karakter tabanlı modellerden belirgin biçimde üstün çıktı. *(Ön baskı.)*
-  - Toraman, Yilmaz, Şahinuç ve Ozcelik (2023): Türkçede morfolojik tokenizer, standart BPE/WordPiece tokenizer'lardan daha düşük performans gösterdi.
+    - Keren, Avinari, Tsarfaty ve Levy (2022): Anlamsal görevlerde alt kelime modelleri karakter tabanlı modellerden belirgin biçimde üstün çıktı. *(Ön baskı.)*
+    - Toraman, Yilmaz, Şahinuç ve Ozcelik (2023): Türkçede morfolojik tokenizer, standart BPE/WordPiece tokenizer'lardan daha düşük performans gösterdi.
 
-  Bu bulgular BERTurk'ün alt kelime yaklaşımını dolaylı olarak destekliyor. İki çalışma da BERTurk'ü değil, kendi modellerini kullanıyor.
+    Bu bulgular BERTurk'ün alt kelime yaklaşımını dolaylı olarak destekliyor. İki çalışma da BERTurk'ü değil, kendi modellerini kullanıyor.
 
 ## 4. Zayıf etiket, gürültü ve test kümesi
 - **Etiket gürültüsü üzerine derlemeler:** Frénay ve Verleysen (2014) ile Song, Kim, Park, Shin ve Lee (2023). İkisi de etiket gürültüsünün sınıflandırmada önemli bir sorun olduğunu ve derin ağların genellemesini bozduğunu anlatıyor.
 - **BERT ve gürültü:** Zhu, Hedderich, Zhai, Adelani ve Klakow (2022), BERT gibi modellerde mevcut gürültü giderme yöntemlerinin performansı her zaman iyileştirmediğini, hatta bozabildiğini gösterdi.
 - **Zayıf denetim:** Ratner vd. (2017), elle etiketleme darboğazını zayıf denetimle aşan bir sistem önerdi (Snorkel). Zhu, Shen, Mosbach, Stephan ve Klakow (2023) ise zayıf denetimli yöntemlerin faydasının büyük ölçüde temiz doğrulama örneklerine dayandığını gösterdi. Bu temiz örneklerle doğrudan eğitim yapmak, zayıf denetimin avantajını çoğunlukla ortadan kaldırıyor (sınıf başına beş örnekle bile).
 
-  **Çıkarım:** Elle doğruladığımız küçük kümeyi doğrudan eğitimde de denemek anlamlı.
+    **Çıkarım:** Elle doğruladığımız küçük kümeyi doğrudan eğitimde de denemek anlamlı.
 - ★ **Test kümesindeki etiket hataları:** Northcutt, Athalye ve Mueller (2021), yaygın benchmark test kümelerinde ortalama en az %3,3 etiket hatası olduğunu tahmin etti. Bu hatalar model sıralamasını değiştirebiliyor. **Test kümemizi elle doğrulamamızın gerekçesi bu.**
 - **Önerilen ölçüm:** Aynı model tahminleri iki kez puanlanmalı: bir kez koleksiyon etiketine, bir kez insan etiketine göre. Aradaki makro F1 farkı, değerlendirme etiketinin etkisini gösterir. Ancak bu fark eğitim gürültüsünün etkisini tek başına ölçmez; o etkiyi ölçmek için aynı metinlerle farklı etiketlerle yeniden eğitim gerekir.
 
 ## 5. Genelleme ve kısayol öğrenme
 - ★ **Kısayol öğrenme:** Geirhos vd. (2020), kısayolları standart testte iyi, zor koşullarda kötü sonuç veren karar kuralları olarak tanımlar. Bu alandaki iki örnek:
-  - McCoy, Pavlick ve Linzen (2019): BERT dahil modeller yüzeysel sezgilere dayandığı için HANS veri setinde çok kötü sonuç verdi.
-  - Gururangan vd. (2018): Veri toplama süreci etikete dair ipuçları bırakıyor; SNLI'de etiket yalnızca hipotez cümlesinden %67 doğrulukla tahmin edilebiliyor.
+    - McCoy, Pavlick ve Linzen (2019): BERT dahil modeller yüzeysel sezgilere dayandığı için HANS veri setinde çok kötü sonuç verdi.
+    - Gururangan vd. (2018): Veri toplama süreci etikete dair ipuçları bırakıyor; SNLI'de etiket yalnızca hipotez cümlesinden %67 doğrulukla tahmin edilebiliyor.
 
-  Bizim "marka adı kısayolu" hipotezimiz bu çalışmalara benzetme yoluyla dayanıyor. Öztürk ve Cece (2026) de aynı platformda tema dağılımının markaya göre değiştiğini gösteriyor.
+    Bizim "marka adı kısayolu" hipotezimiz bu çalışmalara benzetme yoluyla dayanıyor. Öztürk ve Cece (2026) de aynı platformda tema dağılımının markaya göre değiştiğini gösteriyor.
 - **Dağılım kayması:**
-  - Hendrycks vd. (2020): Önceden eğitilmiş Transformer'larda dağılım dışı performans düşüşü çok daha küçük.
-  - Koh vd. (2021, WILDS): Standart eğitimle dağılım dışı performans, dağılım içi performanstan belirgin biçimde düşük çıkıyor.
-  - Preoţiuc-Pietro, Găman ve Aletras (2019): Dokuz alanlı şikayet tespiti veri setinde bir alanda eğitip diğer alanlarda test etti (Tablo 9).
+    - Hendrycks vd. (2020): Önceden eğitilmiş Transformer'larda dağılım dışı performans düşüşü çok daha küçük.
+    - Koh vd. (2021, WILDS): Standart eğitimle dağılım dışı performans, dağılım içi performanstan belirgin biçimde düşük çıkıyor.
+    - Preoţiuc-Pietro, Găman ve Aletras (2019): Dokuz alanlı şikayet tespiti veri setinde bir alanda eğitip diğer alanlarda test etti (Tablo 9).
 
-  **Görülmemiş marka testi** bu alan dışı test fikrinin bizim projeye uyarlanmış hali. Marka değişince sektör, üslup ve konu dağılımı da değişebilir. Bu yüzden sonuç seçilen markayla sınırlı yorumlanmalı.
+    **Görülmemiş marka testi** bu alan dışı test fikrinin bizim projeye uyarlanmış hali. Marka değişince sektör, üslup ve konu dağılımı da değişebilir. Bu yüzden sonuç seçilen markayla sınırlı yorumlanmalı.
 - **Davranışsal test:** Ribeiro, Wu, Guestrin ve Singh (2020, CheckList), bekletilen test kümesindeki doğruluğun başarıyı olduğundan iyi gösterebileceğini gösterdi. Marka maskeleme deneyi, bu yöntemin basit bir uygulaması sayılabilir.
 
 ## 6. Değerlendirme, veri ve uluslararası şikayet çalışmaları
 - ★ **Etiketleyiciler arası uyum:**
-  - Cohen (1960): kappa katsayısının birincil kaynağı.
-  - Landis ve Koch (1977): kappa değerlerini yorumlama ölçeği.
-  - Artstein ve Poesio (2008): hesaplamalı dilbilimde uyum ölçümünün standart derlemesi.
+    - Cohen (1960): kappa katsayısının birincil kaynağı.
+    - Landis ve Koch (1977): kappa değerlerini yorumlama ölçeği.
+    - Artstein ve Poesio (2008): hesaplamalı dilbilimde uyum ölçümünün standart derlemesi.
 
-  Uyum, üçüncü kişinin uzlaştırmasından **önce**, bağımsız kararlardan hesaplanmalı.
+    Uyum, üçüncü kişinin uzlaştırmasından **önce**, bağımsız kararlardan hesaplanmalı.
 - **Dengesiz aciliyet sınıfı:** Saito ve Rehmsmeier (2015), dengesiz ikili sınıflandırmada PR eğrisinin ROC'tan daha bilgilendirici olduğunu gösterdi. Acil sınıfı için kesinlik, duyarlılık ve TP/FP/FN sayıları birlikte raporlanmalı.
 - **Tekrarlar:** Lee vd. (2022), standart veri setlerinde eğitim–test örtüşmesinin doğrulama kümelerinin %4'ünden fazlasını etkilediğini gösterdi. Yakın tekrarlar bölmeden önce gruplanmalı.
 - **Veri toplama:** RFC 9309 (Koster, Illyes, Zeller ve Sassman, 2022), robots.txt standardıdır. Standart, robots.txt kurallarının bir erişim yetkilendirmesi olmadığını açıkça belirtiyor. Toplama yöntemimiz `docs/veri.md`'de anlatılıyor.
 - **Mevcut Türkçe veri setleri ve neden yetmedikleri:**
-  - nanelimon: Şikayetvar ve Trendyol kaynaklı 6.914 kayıt, ikili etiket.
-  - erenfazlioglu/sikayetler: belediye konularında 11 sınıf.
-  - TrBanking77: Banking77'nin Google Translate ile çevrilmiş hali; 10.003 eğitim ve 3.080 test örneği, CC BY-NC-SA 4.0 lisanslı.
+    - nanelimon: Şikayetvar ve Trendyol kaynaklı 6.914 kayıt, ikili etiket.
+    - erenfazlioglu/sikayetler: belediye konularında 11 sınıf.
+    - TrBanking77: Banking77'nin Google Translate ile çevrilmiş hali; 10.003 eğitim ve 3.080 test örneği, CC BY-NC-SA 4.0 lisanslı.
 
-  Hiçbiri bizim tüketici konularımızı ve metin başına aciliyeti birlikte sağlamıyor.
+    Hiçbiri bizim tüketici konularımızı ve metin başına aciliyeti birlikte sağlamıyor.
 - **Uluslararası şikayet ve talep sınıflandırma:**
-  - Mandal vd. (2018): Helpdesk e-postalarını doğru ekibe yönlendiren sistem; ayda yaklaşık 40.000 e-posta, yaklaşık %90 doğruluk. *(Ön baskı.)*
-  - Airani, Pipada ve Shah (2025): 162.000'den fazla bankacılık şikayetinde LLM tabanlı ensemble.
-  - Gopinathan ve Manzoor (2025): Dondurulmuş MiniLM gömmeleriyle TF-IDF ve Word2Vec baseline'larını geçti.
-  - Dobrucalı Yelkenci, Özdağoğlu ve İlter (2023): 297.000 şikayet tweet'inde metnin yanında kullanıcı profili ve etkileşim bilgisini de kullandı. Bu, bizim yalnızca metin kullanan kapsamımızın dışında.
-  - Vaishnav vd. (2024): CFPB'de kategori değil, yanıt süresi ve yanıt türü tahmini yaptı; dolaylı ilgili. *(Ön baskı.)*
+    - Mandal vd. (2018): Helpdesk e-postalarını doğru ekibe yönlendiren sistem; ayda yaklaşık 40.000 e-posta, yaklaşık %90 doğruluk. *(Ön baskı.)*
+    - Airani, Pipada ve Shah (2025): 162.000'den fazla bankacılık şikayetinde LLM tabanlı ensemble.
+    - Gopinathan ve Manzoor (2025): Dondurulmuş MiniLM gömmeleriyle TF-IDF ve Word2Vec baseline'larını geçti.
+    - Dobrucalı Yelkenci, Özdağoğlu ve İlter (2023): 297.000 şikayet tweet'inde metnin yanında kullanıcı profili ve etkileşim bilgisini de kullandı. Bu, bizim yalnızca metin kullanan kapsamımızın dışında.
+    - Vaishnav vd. (2024): CFPB'de kategori değil, yanıt süresi ve yanıt türü tahmini yaptı; dolaylı ilgili. *(Ön baskı.)*
 
 ## Literatürdeki boşluk ve projenin özgün değeri
 1. **Çok sektörlü Şikayetvar verisi:** Şikayetvar çalışmaları ya tek firmaya ya da tek sektöre odaklanıyor (Koruyan ve Ekeryılmaz, 2022; Koruyan, 2022; Öztürk ve Cece, 2026) ya da konu modelleme yapıyor. Bu proje 11 kategoride ve 10'dan fazla markada denetimli sınıflandırma yapıyor.
@@ -219,20 +219,20 @@ Biçim APA 7. Köşeli parantezde kaynağın nereden doğrulandığı yazıyor. 
 ## Kullanırken dikkat edilecekler
 - **Bulguyu okuduğunuz yerden yazın.** Bulguların çoğu özetlerden doğrulandı. Raporda bir sayı kullanmadan önce makalenin kendisine bakın.
 - **Bazı sayılar ve ifadeler yalnızca kısmen doğrulanabildi:**
-  - Koruyan ve Ekeryılmaz (2022): etiketlenen altkümenin büyüklüğü makalede yok.
-  - Özdemir ve Ortakcı (2024): özet ile gövde, en iyi model konusunda çelişiyor.
-  - Akgümüş ve Boyacı (2023): "topluluk öğrenimi" ifadesi yalnızca başlıkta görüldü.
-  - Filgueiras vd. (2019): tablo ayrıntıları görülemedi.
-  - Singh vd. (2026): tam metne erişilemedi. Önceki taslaktaki "CIViL" adı sayfada geçmiyor; çerçevenin adı VALOR.
+    - Koruyan ve Ekeryılmaz (2022): etiketlenen altkümenin büyüklüğü makalede yok.
+    - Özdemir ve Ortakcı (2024): özet ile gövde, en iyi model konusunda çelişiyor.
+    - Akgümüş ve Boyacı (2023): "topluluk öğrenimi" ifadesi yalnızca başlıkta görüldü.
+    - Filgueiras vd. (2019): tablo ayrıntıları görülemedi.
+    - Singh vd. (2026): tam metne erişilemedi. Önceki taslaktaki "CIViL" adı sayfada geçmiyor; çerçevenin adı VALOR.
 - **Dolaylı kaynaklar doğrudan kanıt gibi sunulmamalı.** Bunlar: İngilizce/NLI çalışmaları (McCoy, Gururangan, Hendrycks, WILDS), BERTurk kullanmayan tokenization çalışmaları (Keren, Toraman), başka dildeki veriler (Tuna ve Görmez: CFPB; Blümel ve Zaki: Almanca; Nugumanova: Rusça/Kazakça) ve sentetik veri (Parlak).
 - **Eksik kalan iki künye bilgisi:** Landis ve Koch'un bitiş sayfası eksik; SEDDK belgesinin yayın tarihi belirsiz ("t.y.").
 
 ## Bu belge nasıl hazırlandı (raporun yöntem bölümü için)
 1. **İki bağımsız tarama yapıldı:**
-   - Ajan taraması (3 Kasım 2026): 4 tema, 31 kaynak.
-   - Ekip arkadaşının taraması (5 ve 20 Kasım 2026): DergiPark, tez arşivleri, yayıncı sayfaları, ACL Anthology, TÜBİTAK, GitHub ve Hugging Face'te Türkçe ve İngilizce sorgularla 42 kaynak.
+    - Ajan taraması (3 Kasım 2026): 4 tema, 31 kaynak.
+    - Ekip arkadaşının taraması (5 ve 20 Kasım 2026): DergiPark, tez arşivleri, yayıncı sayfaları, ACL Anthology, TÜBİTAK, GitHub ve Hugging Face'te Türkçe ve İngilizce sorgularla 42 kaynak.
 2. **Künye kontrolü** (`scripts/kaynak_kontrol.py`): Akademik kaynakların hepsi Crossref, DataCite ve OpenAlex'te sorgulandı; başlık, yıl ve ilk yazar karşılaştırıldı. Bu veritabanlarında bulunmayan tezler ve bildiriler, kurum depolarında ve DergiPark/DBLP/AIS sayfalarında tek tek bulundu.
 3. **İçerik kontrolü:** Her kaynak hakkındaki iddia, kaynağı yazmamış bağımsız doğrulayıcılarca kaynağın kendi sayfasında (özet, tam metin, tablo) kontrol edildi. Ayrıca iddiaların sayfada birebir geçen bir alıntıyla desteklenmesi istendi.
-   - Ajan taraması: 31 kaynağın 31'i gerçek; 14'ü düzeltildi. En önemlisi, bir kaynağın bulgusu ters yazılmıştı.
-   - Arkadaşın taraması: 34 iddianın 23'ü tamamen, 11'i kısmen doğrulandı; reddedilen yok. Kısmen doğrulananlar bu belgeye yalnızca doğrulanan halleriyle alındı.
+    - Ajan taraması: 31 kaynağın 31'i gerçek; 14'ü düzeltildi. En önemlisi, bir kaynağın bulgusu ters yazılmıştı.
+    - Arkadaşın taraması: 34 iddianın 23'ü tamamen, 11'i kısmen doğrulandı; reddedilen yok. Kısmen doğrulananlar bu belgeye yalnızca doğrulanan halleriyle alındı.
 4. **Birleştirme:** Ortak kaynaklar tek kayda indirildi, toplamda 64 kaynak oldu. Önceki taslaktaki yanlış "boşluk" iddiası düzeltildi.
