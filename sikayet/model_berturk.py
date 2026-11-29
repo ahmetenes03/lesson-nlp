@@ -78,6 +78,10 @@ def main(argv=None) -> int:
     tok = AutoTokenizer.from_pretrained(MODEL)
     model = AutoModelForSequenceClassification.from_pretrained(MODEL, num_labels=len(siniflar))
     surum = getattr(model.config, "_commit_hash", None)
+    if not surum:  # transformers 5'te config'e yazılmıyor; önbellekteki snapshot klasörünün adı commit'tir
+        from huggingface_hub import try_to_load_from_cache
+        yol = try_to_load_from_cache(MODEL, "config.json")
+        surum = Path(yol).parent.name if isinstance(yol, str) else None
 
     Xtr, Mtr, kes_tr = kodla(tok, [v[a.alan] for v in tr], a.max_len)
     Xdv, Mdv, _ = kodla(tok, [v[a.alan] for v in dv], a.max_len)

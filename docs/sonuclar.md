@@ -1,4 +1,4 @@
-# Sonuçlar (ara rapor — BERTurk henüz yok)
+# Sonuçlar (ara rapor)
 
 > Durum: 2026-11-29. Bu belgedeki her sayı repodaki bir komutla yeniden üretilebilir (en altta).
 > **Önemli sınır:** Test ve dev kümelerindeki "YZ etiketleri" iki bağımsız yapay zekâ etiketleyicisinden (Sonnet) ve Opus hakemden gelen **taslak** etiketlerdir. Raporda "insan etiketi" diye sunulmadan önce ekip tarafından doğrulanmalıdır. Bkz. `docs/kararlar.md` K-6.
@@ -62,6 +62,43 @@ Eğitim: train, zayıf etiket. C dev'de seçildi (iki varyantta da C=16). Test b
 - ödeme → hesap: 12
 - hesap → ödeme: 8
 
+## 3b. Konu sınıflandırma — BERTurk ince ayarı
+Model `dbmdz/bert-base-turkish-cased` (HF commit `b6e1de16`). TF-IDF ile aynı eğitim verisi kullanıldı: train, zayıf etiket, marka maskeli gövde, bozuk kayıtlar hariç (n=4.342). Ayarlar: max_len 256 (baştan kesme), batch 16, lr 3e-5, AdamW, %10 ısınma, 3 epoch, seed 42. Eğitim CPU'da yapıldı ve 174 dakika sürdü. En iyi epoch dev'deki zayıf etiket makro F1'ine göre seçildi: epoch 1–3 için 0,830 / 0,859 / 0,862, seçilen epoch 3. Test bir kez puanlandı.
+
+| Model (marka maskeli) | Zayıf etikete göre makro F1 | YZ etiketine göre makro F1 (10 sınıf) | YZ, 11 sınıf | YZ doğruluk (11) |
+|---|---|---|---|---|
+| TF-IDF + LR | 0,852 | **0,819** | **0,738** | **0,813** |
+| BERTurk | **0,857** | 0,792 | 0,713 | 0,787 |
+
+**Bulgu 4 — BERTurk zayıf etikete daha iyi uyuyor, gerçek konuya daha kötü.** YZ etiketine göre 10 sınıflı test kümesinde (n=929) TF-IDF 768 kaydı, BERTurk 744 kaydı doğru biliyor. Yalnızca TF-IDF'in doğru bildiği 46 kayıt, yalnızca BERTurk'ün doğru bildiği 22 kayıt var. Fark anlamlı: McNemar kesin testi p = 0,005. İki model kayıtların %90'ında aynı tahmini veriyor.
+
+**Neden: gürültüyü ezberleme.** Zayıf etiketin YZ etiketinden farklı olduğu 205 test kaydına bakıldı.
+- BERTurk bu kayıtların 118'inde zayıf (yanlış) etiketi tekrar ediyor; TF-IDF 100'ünde.
+- Zayıf etiketin YZ etiketiyle aynı olduğu 717 kayıtta da TF-IDF önde: 687'ye karşı 678.
+
+Yani daha güçlü model, eğitimdeki koleksiyon gürültüsünü daha çok öğreniyor. Bu, literatürle uyumlu: derin ağlar gürültülü etiketleri ezberleyebilir (Song vd., 2023) ve BERT'te gürültü etkisi her zaman kendiliğinden kaybolmaz (Zhu vd., 2022). Şikayet önceliklendirmede de TF-IDF + LR, BERT'e yetişmişti (Blümel ve Zaki, 2022).
+
+**Sınıf başına F1 (YZ etiketine göre, 11 sınıf):** BERTurk hiçbir sınıfta TF-IDF'i geçmiyor.
+
+| Sınıf (destek) | TF-IDF | BERTurk |
+|---|---|---|
+| ulasim_seyahat (83) | 0,959 | 0,959 |
+| teknik_ariza_hizmet (95) | 0,946 | 0,936 |
+| kargo_teslimat (137) | 0,942 | 0,901 |
+| urun_ariza_kalite (108) | 0,853 | 0,840 |
+| kampanya_indirim (70) | 0,805 | 0,777 |
+| abonelik_taahhut (118) | 0,785 | 0,752 |
+| odeme_bankacilik (78) | 0,753 | 0,730 |
+| hesap_uygulama (67) | 0,722 | 0,690 |
+| fatura_ucretlendirme (69) | 0,685 | 0,611 |
+| iade_iptal (104) | 0,670 | 0,648 |
+| musteri_hizmetleri (16) | 0,000 | 0,000 |
+
+**Sınırlar:**
+- Metinlerin %29,5'i 256 token'dan uzun ve sonları kesiliyor. Şikayetçinin talebi çoğu zaman metnin sonunda yer alıyor.
+- Tek seed ile tek bir çalıştırma yapıldı; hiperparametre araması yapılmadı (CPU süresi).
+- Epoch seçimi dev'deki zayıf etikete göre yapıldı. Dev'deki YZ etiketleriyle seçim ya da gürültüye dayanıklı eğitim, test kümesine dokunmadan denenebilecek sonraki adımlar.
+
 ## 4. Görülmemiş marka (TF-IDF, marka maskeli)
 Hepsiburada, Vodafone ve Aras Kargo eğitimden tamamen çıkarıldı (eğitim 4.342 → 3.546). Ardından bu markaların 144 test kaydı iki modelle puanlandı.
 
@@ -106,7 +143,8 @@ Hata analizi, alt marka maskelemesi eklenmeden önceki model sürümünün tahmi
 - Hata türü ayrıntıları: `outputs/hata_analizi_ids.json` (id listesi). Açıklamalar bu belgede.
 
 ## 7. Bekleyenler
-- **BERTurk ince ayarı:** Kurulum gerekiyor (torch + model ≈ 0,65 GB indirme). Kullanıcı kararı bekleniyor.
+- **BERTurk ek deneyleri (isteğe bağlı):** marka açık varyant, görülmemiş marka testi, dev YZ etiketiyle epoch seçimi. Her biri CPU'da yaklaşık 3 saat sürüyor.
+- **Hata analizi BERTurk için:** iki modelin ayrıştığı 68 kayıt incelenebilir.
 - **İnsan doğrulaması:** YZ taslak etiketlerinin bir örneklemi ekip tarafından kör olarak etiketlenmeli ve insan–YZ uyumu raporlanmalı.
 
 ## Yeniden üretmek için
@@ -119,4 +157,7 @@ Hata analizi, alt marka maskelemesi eklenmeden önceki model sürümünün tahmi
 .venv/Scripts/python -m sikayet.degerlendir outputs/tfidf_metin_markasiz outputs/tfidf_metin
 .venv/Scripts/python -m sikayet.aciliyet
 .venv/Scripts/python -m sikayet.deney_marka --alan metin_markasiz
+.venv/Scripts/python -m sikayet.model_berturk --alan metin_markasiz --epoch 3   # CPU, ~3 saat
+.venv/Scripts/python -m sikayet.degerlendir outputs/berturk_metin_markasiz
+.venv/Scripts/python -m sikayet.karsilastir                   # TF-IDF ↔ BERTurk, McNemar
 ```

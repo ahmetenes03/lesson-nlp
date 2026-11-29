@@ -43,3 +43,8 @@
 - **Karar:** Marka sözlüğüne toplanan markaların alt markaları (Ypro, HepsiPay, Yemekpay, Türkcell yazımı) ile banka ve ödeme markaları (Yapı Kredi, Akbank, Ziraat, VakıfBank, İş Bankası, QNB, Enpara, Masterpass…) eklendi. Bütün deneyler yeniden çalıştırıldı; bölme değişmedi.
 - **Neden:** Taramada Ypro 163, HepsiPay 90, Yemekpay 33 kayıtta açık kalmıştı. Bunlar kaynağı ele veren kısayollar olduğu için marka deneyini bozuyordu. Öneri metni de "firma adı modele verilmez" diyor.
 - **Sınır:** Sözlük tabanlı maskeleme yeni ya da az geçen markaları kaçırabilir. Hata analizi bu düzeltmeden önceki model sürümünde yapıldı.
+
+## K-9 · 2026-11-29 · BERTurk Windows'ta CPU ile eğitildi; bağımlılıklar sabitlendi
+- **Karar:** BERTurk ince ayarı Windows `.venv`'de, torch'un CPU sürümüyle yapıldı (kullanıcı seçimi: "Yerelde CPU ile"). 3 epoch 174 dakika sürdü. `regex` paketi 2025.11.3 sürümüne sabitlendi.
+- **Neden:** WSL'de venv kurulumu kullanıcı işlemi bekliyordu; CPU eğitimi tek gecede bitiyor. `regex` paketinin daha yeni sürümünün DLL'i Windows Uygulama Denetimi tarafından engellendi. Güvenlik ayarı değiştirilmedi.
+- **Reddedilen:** Uygulama Denetimini kapatmak; Colab (veriyi dışarı taşımak gerekirdi).

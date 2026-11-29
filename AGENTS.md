@@ -17,9 +17,9 @@ Türkçe serbest metinli şikayetleri otomatik sınıflandıran bir NLP sistemi:
 - Aciliyet etiketi ekip tarafından yazılı yönergeyle (`docs/aciliyet-yonergesi.md`) elle verilir; etiketleyiciler arası uyum (Cohen/Fleiss kappa) ölçülür ve raporlanır.
 
 ## Stack ve sürümler
-- Python {{sürüm}} · scikit-learn · PyTorch + CUDA · Hugging Face `transformers` / `datasets` · BERTurk (`dbmdz/bert-base-turkish-cased` — {{kesinleşecek}})
+- Python {{sürüm}} · scikit-learn · PyTorch + CUDA · Hugging Face `transformers` / `datasets` · BERTurk (`dbmdz/bert-base-turkish-cased`, commit `b6e1de16`)
 - **Veri toplama ve testler:** Windows, Python 3.13, `.venv` (requirements.txt). GPU gerekmez.
-- **Eğitim:** WSL2 Ubuntu + yerel GPU (RTX 3050 Laptop, **4 GB VRAM**). BERTurk-base için fp16, kısa max_len (128–256), küçük batch ve gradient accumulation gerekir. Yetmezse Colab. WSL'deki Python 3.14'te `venv/ensurepip` eksik: `sudo apt install python3.14-venv` gerekli (kullanıcı yapar). {{eğitim ortamı kararı}}
+- **Eğitim:** WSL2 Ubuntu + yerel GPU (RTX 3050 Laptop, **4 GB VRAM**). BERTurk-base için fp16, kısa max_len (128–256), küçük batch ve gradient accumulation gerekir. Yetmezse Colab. WSL'deki Python 3.14'te `venv/ensurepip` eksik: `sudo apt install python3.14-venv` gerekli (kullanıcı yapar). **Mevcut karar (K-9):** ilk BERTurk eğitimi Windows `.venv`'de CPU ile yapıldı (torch CPU, ~3 saat).
 
 ## Komutlar
 ```bash
@@ -40,7 +40,8 @@ python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt
 .venv/Scripts/python -m sikayet.degerlendir outputs/<model>
 .venv/Scripts/python -m sikayet.aciliyet
 .venv/Scripts/python -m sikayet.deney_marka
-# BERTurk: {{henüz yok — torch kurulumu kullanıcı kararı bekliyor}}
+.venv/Scripts/python -m sikayet.model_berturk --alan metin_markasiz --epoch 3   # CPU, ~3 saat
+.venv/Scripts/python -m sikayet.karsilastir          # TF-IDF ↔ BERTurk
 ```
 
 - Bölme `data/processed/bolum.json` ile dondurulmuştur; silinmez, yeniden üretilmez (docs/kararlar.md K-3).
