@@ -32,3 +32,6 @@ mlruns/
 Thumbs.db
 .idea/
 .vscode/
+
+# Ekip paylaşım paketi (etiketlenecek gerçek şikayet metni içerir)
+/paylasim/
