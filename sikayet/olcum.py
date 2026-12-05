@@ -47,3 +47,23 @@ def ikili(gercek: list[str], tahmin: list[str], pozitif: str = "ACIL") -> dict:
     duy = tp / (tp + fn) if tp + fn else 0.0
     return {"TP": tp, "FP": fp, "FN": fn, "TN": tn, "kesinlik": kes, "duyarlilik": duy,
             "f1": 2 * kes * duy / (kes + duy) if kes + duy else 0.0}
+
+
+def fleiss(etiketler: list[list[str]]) -> dict:
+    """Fleiss kappa. `etiketler[i]` = i. öğeye verilen etiketler (her öğede aynı sayıda etiketleyici, en az 2)."""
+    if not etiketler:
+        return {"n": 0, "etiketleyici": 0, "kappa": 0.0, "ortalama_uyum": 0.0}
+    m = len(etiketler[0])
+    if m < 2 or any(len(e) != m for e in etiketler):
+        raise ValueError("her öğede aynı sayıda (en az 2) etiket olmalı")
+    N = len(etiketler)
+    sayimlar = [Counter(e) for e in etiketler]
+    P_i = [(sum(c * c for c in s.values()) - m) / (m * (m - 1)) for s in sayimlar]
+    P_bar = sum(P_i) / N
+    toplam = Counter()
+    for s in sayimlar:
+        toplam.update(s)
+    P_e = sum((c / (N * m)) ** 2 for c in toplam.values())
+    kappa = 1.0 if P_e == 1 else (P_bar - P_e) / (1 - P_e)
+    return {"n": N, "etiketleyici": m, "kappa": float(kappa), "ortalama_uyum": float(P_bar),
+            "dagilim": {k: v / (N * m) for k, v in sorted(toplam.items())}}

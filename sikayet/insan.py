@@ -1,7 +1,7 @@
 """İnsan doğrulaması: test kümesinden kör örneklem çıkarır, doldurulan Excel'leri YZ etiketiyle karşılaştırır.
 
     python -m sikayet.insan ornekle [--n 200] [--seed 42]
-    python -m sikayet.insan uyum data/etiket/insan/ornek_200_ahmet.xlsx [baska_kisi.xlsx ...]
+    python -m sikayet.insan uyum kisi1.xlsx kisi2.xlsx kisi3.xlsx   # 3+ dosyada Fleiss κ da hesaplanır
 
 Kör: Excel'de YZ etiketi, kaynak, marka ve kimlik yok; yalnızca sıra no + maskeli metin.
 Sıra no → kayıt kimliği eşlemesi ayrı dosyada (anahtar.json). Hepsi data/ altında (git'e girmez).
@@ -15,7 +15,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from .degerlendir import SINIFLAR, jsonl
-from .olcum import uyum
+from .olcum import fleiss, uyum
 
 KLASOR = Path("data/etiket/insan")
 ACILIYET = ["ACIL", "NORMAL", "BELIRSIZ"]
@@ -153,6 +153,48 @@ def oku(yol: Path) -> dict[int, dict]:
     return cikti
 
 
+def insanlar_arasi(kisiler: dict[str, dict[int, dict]], yz_sirayla: list[dict]) -> dict:
+    """Etiketleyiciler arası uyum: her çift için Cohen κ; 3+ kişide Fleiss κ ve çoğunluk etiketi–YZ uyumu.
+
+    `kisiler`: ad → {sıra no → {"konu", "aciliyet", ...}}; `yz_sirayla[s-1]`: s. sıradaki kaydın YZ etiketi.
+    Fleiss yalnızca herkesin doldurduğu satırlarda hesaplanır.
+    """
+    iki = ("ACIL", "NORMAL")
+    adlar = list(kisiler)
+    cikti: dict = {"ciftler": {}}
+    for x in range(len(adlar)):
+        for y in range(x + 1, len(adlar)):
+            a, b = kisiler[adlar[x]], kisiler[adlar[y]]
+            ortak = sorted(set(a) & set(b))
+            k = uyum([a[s]["konu"] for s in ortak], [b[s]["konu"] for s in ortak])
+            ac = [(a[s]["aciliyet"], b[s]["aciliyet"]) for s in ortak
+                  if a[s]["aciliyet"] in iki and b[s]["aciliyet"] in iki]
+            cikti["ciftler"][f"{adlar[x]}~{adlar[y]}"] = {
+                "n": len(ortak), "konu": k, "aciliyet_belirsiz_haric": uyum(*zip(*ac)) if ac else None}
+            print(f"insan–insan {adlar[x]} / {adlar[y]} (n={len(ortak)}): konu κ {k['kappa']:.3f}"
+                  + (f", aciliyet κ {cikti['ciftler'][f'{adlar[x]}~{adlar[y]}']['aciliyet_belirsiz_haric']['kappa']:.3f}"
+                     if ac else ""))
+    if len(adlar) >= 3:
+        herkes = sorted(set.intersection(*(set(kisiler[a]) for a in adlar)))
+        konu = [[kisiler[a][s]["konu"] for a in adlar] for s in herkes]
+        acil = [[kisiler[a][s]["aciliyet"] for a in adlar] for s in herkes]
+        acil2 = [e for e in acil if all(v in iki for v in e)]
+        cikti["fleiss"] = {"kisiler": adlar, "konu": fleiss(konu), "aciliyet_3_secenek": fleiss(acil),
+                           "aciliyet_belirsiz_haric": fleiss(acil2) if acil2 else None}
+        # Çoğunluk etiketi (en az 2 kişinin seçtiği) ile YZ etiketinin uyumu
+        cogunluk = [(Counter(e).most_common(1)[0], yz_sirayla[s - 1]["konu"]) for e, s in zip(konu, herkes)]
+        net = [(et, yzk) for (et, sayi), yzk in cogunluk if sayi >= 2]
+        cikti["cogunluk_yz_konu"] = {"n": len(net), "n_cogunluksuz": len(cogunluk) - len(net),
+                                     "uyum": sum(a == b for a, b in net) / len(net) if net else None}
+        f = cikti["fleiss"]
+        print(f"Fleiss κ ({len(adlar)} kişi, n={len(herkes)}): konu {f['konu']['kappa']:.3f}, "
+              f"aciliyet {f['aciliyet_3_secenek']['kappa']:.3f}"
+              + (f" (belirsiz hariç {f['aciliyet_belirsiz_haric']['kappa']:.3f})" if acil2 else ""))
+        if net:
+            print(f"çoğunluk etiketi–YZ konu uyumu: {cikti['cogunluk_yz_konu']['uyum']:.3f} (n={len(net)})")
+    return cikti
+
+
 def komut_uyum(dosyalar: list[Path]) -> int:
     anahtar = json.loads((KLASOR / "anahtar.json").read_text(encoding="utf-8"))["idler"]
     yz = {r["id"]: r for r in jsonl("data/etiket/nihai.jsonl")}
@@ -174,16 +216,7 @@ def komut_uyum(dosyalar: list[Path]) -> int:
             if et[s]["konu"] != yz[i]["konu"] or et[s]["aciliyet"] != yz[i]["aciliyet"]:
                 farklar.append({"kisi": ad, "sira": s, "id": i, "insan": et[s], "yz": {"konu": yz[i]["konu"],
                                 "aciliyet": yz[i]["aciliyet"], "kaynak": yz[i]["kaynak"]}})
-    adlar = list(kisiler)
-    if len(adlar) >= 2:  # insanlar arası uyum (ilk iki kişi)
-        a, b = kisiler[adlar[0]], kisiler[adlar[1]]
-        ortak = sorted(set(a) & set(b))
-        k = uyum([a[s]["konu"] for s in ortak], [b[s]["konu"] for s in ortak])
-        ac = [(a[s]["aciliyet"], b[s]["aciliyet"]) for s in ortak
-              if a[s]["aciliyet"] in ("ACIL", "NORMAL") and b[s]["aciliyet"] in ("ACIL", "NORMAL")]
-        sonuc["insan_insan"] = {"kisiler": adlar[:2], "n": len(ortak), "konu": k,
-                                "aciliyet": uyum([x for x, _ in ac], [y for _, y in ac]) if ac else None}
-        print(f"insan–insan ({adlar[0]} / {adlar[1]}, n={len(ortak)}): konu κ {k['kappa']:.3f}")
+    sonuc.update(insanlar_arasi(kisiler, [yz[i] for i in anahtar]))
     Path("outputs/insan_uyum").mkdir(parents=True, exist_ok=True)
     Path("outputs/insan_uyum/metrikler.json").write_text(json.dumps(sonuc, ensure_ascii=False, indent=1), encoding="utf-8")
     with open(KLASOR / "farklar.jsonl", "w", encoding="utf-8") as f:

@@ -36,3 +36,29 @@ def test_excel_yaz_oku_gidis_donus(tmp_path):
     wb.save(yol)
     et = insan.oku(yol)
     assert list(et) == [1] and et[1]["konu"] == "kargo_teslimat" and et[1]["aciliyet"] == "ACIL"
+
+
+def test_fleiss_elle_hesaplanan_ornek():
+    from sikayet.olcum import fleiss
+    # 3 kişi, 4 öğe: P_bar = (1 + 1/3 + 1 + 1/3) / 4 = 2/3, P_e = 0.5 → κ = 1/3
+    s = fleiss([["a", "a", "a"], ["a", "a", "b"], ["b", "b", "b"], ["a", "b", "b"]])
+    assert abs(s["kappa"] - 1 / 3) < 1e-9 and s["n"] == 4 and s["etiketleyici"] == 3
+
+
+def test_fleiss_tam_uyum_ve_iki_kisi_cohen_ile_ayni_yon():
+    from sikayet.olcum import fleiss
+    assert fleiss([["a"] * 3, ["b"] * 3, ["c"] * 3])["kappa"] == 1.0
+    import pytest
+    with pytest.raises(ValueError):
+        fleiss([["a", "a"], ["a"]])
+
+
+def test_insanlar_arasi_ciftler_fleiss_cogunluk():
+    k = lambda *konular: {i + 1: {"konu": c, "aciliyet": "NORMAL"} for i, c in enumerate(konular)}  # noqa: E731
+    kisiler = {"k1": k("a", "a", "b", "c"), "k2": k("a", "b", "b", "c"), "k3": k("a", "a", "b", "a")}
+    yz = [{"konu": c} for c in ("a", "a", "c", "c")]
+    s = insan.insanlar_arasi(kisiler, yz)
+    assert set(s["ciftler"]) == {"k1~k2", "k1~k3", "k2~k3"}
+    assert s["fleiss"]["konu"]["n"] == 4
+    # çoğunluk: a, a, b, c (hepsinde ≥2 kişi) → YZ ile uyum: a=a, a=a, b≠c, c=c → 3/4
+    assert s["cogunluk_yz_konu"] == {"n": 4, "n_cogunluksuz": 0, "uyum": 0.75}
