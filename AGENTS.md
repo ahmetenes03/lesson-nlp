@@ -14,12 +14,12 @@ Türkçe serbest metinli şikayetleri otomatik sınıflandıran bir NLP sistemi:
 ## Kapsam sınırları (öneriden, bağlayıcı)
 - Modele **yalnızca metin** girer; firma adı, kullanıcı adı, tarih vb. alanlar verilmez.
 - Görsel ekler ve şikayete verilen cevaplar kapsam dışı.
-- Aciliyet etiketi ekip tarafından yazılı yönergeyle (`docs/aciliyet-yonergesi.md`) elle verilir; etiketleyiciler arası uyum (Cohen/Fleiss kappa) ölçülür ve raporlanır.
+- Aciliyet etiketi ekip tarafından yazılı yönergeyle (`docs/etiketleme-yonergesi.md`, bölüm 2) elle verilir; etiketleyiciler arası uyum (Cohen/Fleiss kappa) ölçülür ve raporlanır.
 
 ## Stack ve sürümler
-- Python {{sürüm}} · scikit-learn · PyTorch + CUDA · Hugging Face `transformers` / `datasets` · BERTurk (`dbmdz/bert-base-turkish-cased`, commit `b6e1de16`)
+- Python 3.13 · scikit-learn · PyTorch + CUDA · Hugging Face `transformers` / `datasets` · BERTurk (`dbmdz/bert-base-turkish-cased`, commit `b6e1de16`)
 - **Veri toplama ve testler:** Windows, Python 3.13, `.venv` (requirements.txt). GPU gerekmez.
-- **Eğitim:** WSL2 Ubuntu + yerel GPU (RTX 3050 Laptop, **4 GB VRAM**). BERTurk-base için fp16, kısa max_len (128–256), küçük batch ve gradient accumulation gerekir. Yetmezse Colab. WSL'deki Python 3.14'te `venv/ensurepip` eksik: `sudo apt install python3.14-venv` gerekli (kullanıcı yapar). **Mevcut karar (K-9):** ilk BERTurk eğitimi Windows `.venv`'de CPU ile yapıldı (torch CPU, ~3 saat).
+- **Eğitim:** WSL2 Ubuntu + yerel GPU (RTX 3050 Laptop, **4 GB VRAM**). BERTurk-base için fp16, kısa max_len (128–256), küçük batch ve gradient accumulation gerekir. Yetmezse Colab. WSL'deki Python 3.14'te `venv/ensurepip` eksik: `sudo apt install python3.14-venv` gerekli (kullanıcı yapar). **Mevcut karar (K-9):** ilk BERTurk eğitimi Windows `.venv`'de CPU ile yapıldı (torch CPU, ~3 saat). **K-11:** sonraki transformer deneyleri ekipteki RTX 4090 makinesinde `sikayet.deney_gpu` ile; veri oraya yalnızca `sikayet.paketle` paketiyle, elden taşınır. torch requirements'ta değil, README'ye göre ayrı kurulur.
 
 ## Komutlar
 ```bash
@@ -42,6 +42,8 @@ python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt
 .venv/Scripts/python -m sikayet.deney_marka
 .venv/Scripts/python -m sikayet.model_berturk --alan metin_markasiz --epoch 3   # CPU, ~3 saat
 .venv/Scripts/python -m sikayet.karsilastir          # TF-IDF ↔ BERTurk
+.venv/Scripts/python -m sikayet.paketle yap|ac        # GPU makinesine maskeli veri paketi (elden taşınır)
+python -m sikayet.deney_gpu liste|calistir [plan] [--deneme]|ozet   # GPU: çok seed'li BERTurk/GCE/XLM-R + özet
 .venv/Scripts/python -m sikayet.insan ornekle          # kör insan doğrulama örneklemi (Excel, data/etiket/insan/)
 .venv/Scripts/python -m sikayet.insan uyum <dolu.xlsx> [ikinci.xlsx]   # insan–YZ ve insan–insan κ
 ```

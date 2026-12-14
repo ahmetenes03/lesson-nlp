@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -235,6 +236,10 @@ def main(argv=None) -> int:
     u = alt.add_parser("uyum")
     u.add_argument("dosyalar", nargs="+", type=Path)
     a = ap.parse_args(argv)
+    try:  # Windows konsolu (cp1254) κ harfini yazdıramıyor
+        sys.stdout.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
     return komut_ornekle(a.n, a.seed) if a.komut == "ornekle" else komut_uyum(a.dosyalar)
 
 
