@@ -21,8 +21,10 @@ Konu sınıflandırma, makro-F1 (10 sınıf). "İnsan altın" = 3 ekip üyesinin
 | XLM-RoBERTa-large | 0,794 | 0,805 |
 | BERTurk, TF-IDF ile ayıklanmış eğitim etiketiyle | 0,811 | 0,820 |
 | Qwen3-8B, eğitimsiz (yönerge istem olarak) | 0,790 | 0,746 |
+| **TF-IDF + LR, eğitim setinin tamamı YZ etiketli** | 0,863* | **0,839** |
 
 - **Ana bulgu:** Eğitim etiketi gürültülü (koleksiyon sayfasından türetildi; her 4 kayıttan ~1'i yanlış). Güçlü modeller bu gürültüyü izliyor: zayıf etikete göre BERTurk önde, doğru etikete göre TF-IDF önde. Ayrı bir modelle ayıklanan etiketler BERTurk'e 2–3 puan kazandırıyor; BERTurk kendi ayıklamasından kazanmıyor.
+- **Eğitim etiketini YZ'ye verdirmek** (4.402 kayıt): altın sette 10 sınıfta +1,9 puan (anlamlı değil), 11 sınıfta +7,7 puan (anlamlı; `musteri_hizmetleri` ilk kez öğreniliyor). *Eğitim ve test etiketi aynı kaynaktan, iyimser. Ayrıntı: [ek_deneyler/YZ_EGITIM.md](ek_deneyler/YZ_EGITIM.md).
 - **Aciliyet** (insan altın, n=198, 42 ACIL): ortalama kesinlik TF-IDF + LR 0,70, BERTurk 0,57, konuya dayalı kural 0,32, rastgele 0,21.
 - Ayrıntı: [docs/sonuclar.md](docs/sonuclar.md), GPU özeti [docs/gpu_ozet.md](docs/gpu_ozet.md), ek deneyler [ek_deneyler/](ek_deneyler/README.md).
 

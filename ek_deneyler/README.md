@@ -14,6 +14,7 @@ Deneyler repodaki `sikayet` paketini **değiştirmeden** kullandı. Eşikler ve 
 | `sonuc/` | Güven aralıkları (eşleşik bootstrap), gürültü izleme, aciliyet karşılaştırması, TF-IDF yeniden eğitim, yerel LLM sıfır atış puanları |
 | `temiz_*`, `temizB_*` | Etiket ayıklama deneyleri: `temiz_` = TF-IDF ile ayıklama, `temizB_` = BERTurk ile ayıklama; `py0.3`/`py0.5` = olasılık eşiği, `cl` = confident learning. Her birinde `temizlik.json` (kaç kayıt çıktı) ve 5 seed'in `metrikler.json`'u |
 | `oof_berturk/` | Katlar dışı (out-of-fold) BERTurk olasılıklarının meta bilgisi |
+| `YZ_EGITIM.md` | Eğitim setinin tamamını YZ ile etiketleyip TF-IDF'i yeniden eğitme deneyi (bu repoda yapıldı) |
 | `hata_analizi/` | Hata analizi taslağı (tür tablosu; ekip onayı bekliyor) |
 
 ## Repoda olmayanlar (bilerek)

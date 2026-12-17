@@ -1,0 +1,109 @@
+{
+ "protokol": "(same for both label sources, so the comparison is fair):\n- Training: train split, topic label from either the weak label (collection page) or the AI label\n  (data/etiket/etiketler/A_train_*.jsonl, same guideline and prompt as the dev/test AI labels).\n- C is chosen on dev AI labels (10 classes, musteri_hizmetleri excluded), never on test.\n- Test is scored once: AI test labels (10/11 classes) and the human gold set (majority of 3 raters).\n- Urgency: TF-IDF + LR trained on AI train urgency (ACIL vs rest); threshold maximizes F1 on dev AI;\n  scored on the gold set (AP, F1). Compared with the dev-trained model only through its stored gold AP.",
+ "zayif": {
+  "n_train": 4342,
+  "egitimde_musteri_hizmetleri": 0,
+  "C": 0.125,
+  "C_secimi_dev_yz10": {
+   "0.03": 0.8352,
+   "0.06": 0.8355,
+   "0.125": 0.841,
+   "0.25": 0.8374,
+   "0.5": 0.8327,
+   "1": 0.8257,
+   "2": 0.8267,
+   "4": 0.8242,
+   "8": 0.821
+  },
+  "yz_test_makro_f1_10": 0.8264332081453905,
+  "yz_test_makro_f1_11": 0.7445897119321324,
+  "altin_makro_f1_10": 0.8200668149382686,
+  "altin_makro_f1_11": 0.731795204722404,
+  "altin_dogruluk_11": 0.8,
+  "altin_sinif_f1": {
+   "abonelik_taahhut": 0.7907,
+   "fatura_ucretlendirme": 0.625,
+   "hesap_uygulama": 0.6667,
+   "iade_iptal": 0.8261,
+   "kampanya_indirim": 0.8,
+   "kargo_teslimat": 0.8696,
+   "musteri_hizmetleri": 0.0,
+   "odeme_bankacilik": 0.6857,
+   "teknik_ariza_hizmet": 0.9,
+   "ulasim_seyahat": 0.973,
+   "urun_ariza_kalite": 0.913
+  },
+  "n_yz_test": 953,
+  "n_altin": 200,
+  "n_altin_10": 193
+ },
+ "yz": {
+  "n_train": 4402,
+  "egitimde_musteri_hizmetleri": 90,
+  "C": 2,
+  "C_secimi_dev_yz10": {
+   "0.03": 0.822,
+   "0.06": 0.8282,
+   "0.125": 0.8345,
+   "0.25": 0.8357,
+   "0.5": 0.84,
+   "1": 0.8404,
+   "2": 0.8419,
+   "4": 0.84,
+   "8": 0.8418
+  },
+  "yz_test_makro_f1_10": 0.8633620207862084,
+  "yz_test_makro_f1_11": 0.8294499165275654,
+  "altin_makro_f1_10": 0.8393110525459152,
+  "altin_makro_f1_11": 0.8089409556731514,
+  "altin_dogruluk_11": 0.83,
+  "altin_sinif_f1": {
+   "abonelik_taahhut": 0.8444,
+   "fatura_ucretlendirme": 0.7568,
+   "hesap_uygulama": 0.7333,
+   "iade_iptal": 0.7619,
+   "kampanya_indirim": 0.7647,
+   "kargo_teslimat": 0.8333,
+   "musteri_hizmetleri": 0.5714,
+   "odeme_bankacilik": 0.7857,
+   "teknik_ariza_hizmet": 0.9268,
+   "ulasim_seyahat": 0.9412,
+   "urun_ariza_kalite": 0.9787
+  },
+  "n_yz_test": 953,
+  "n_altin": 200,
+  "n_altin_10": 193
+ },
+ "altin_fark_yz_eksi_zayif_10_95GA": [
+  -0.03853646471879557,
+  0.07753018363824238
+ ],
+ "altin_fark_yz_eksi_zayif_11_95GA": [
+  0.004044064519124757,
+  0.14357279932261502
+ ],
+ "aciliyet_yz_egitim": {
+  "n_train": 4402,
+  "train_acil": 364,
+  "C": 4,
+  "C_secimi_dev_ap": {
+   "0.03": 0.4696,
+   "0.06": 0.4877,
+   "0.125": 0.513,
+   "0.25": 0.5421,
+   "0.5": 0.5549,
+   "1": 0.5762,
+   "2": 0.587,
+   "4": 0.5949,
+   "8": 0.5928
+  },
+  "esik_devden": 0.4819,
+  "dev_ap": 0.594927470428548,
+  "altin_n": 198,
+  "altin_acil": 42,
+  "altin_ap": 0.6984754006667431,
+  "altin_kesinlik": 0.8,
+  "altin_duyarlilik": 0.2857142857142857,
+  "altin_f1": 0.42105263157894735
+ }
+}
