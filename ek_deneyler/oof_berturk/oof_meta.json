@@ -1,0 +1,125 @@
+{
+ "model": "dbmdz/bert-base-turkish-cased",
+ "epoch": 2,
+ "seed": [
+  1,
+  2,
+  3
+ ],
+ "kat": 5,
+ "max_len": 512,
+ "lr": 3e-05,
+ "batch": 16,
+ "n_havuz": 5271,
+ "limit": 0,
+ "kesilen_oran": 0.01233162587744261,
+ "dakika": 9.7,
+ "katlar": [
+  {
+   "seed": 1,
+   "kat": 1,
+   "n_egit": 4217,
+   "n_dis": 1054,
+   "zayif_uyum": 0.8567362428842504
+  },
+  {
+   "seed": 1,
+   "kat": 2,
+   "n_egit": 4217,
+   "n_dis": 1054,
+   "zayif_uyum": 0.8795066413662239
+  },
+  {
+   "seed": 1,
+   "kat": 3,
+   "n_egit": 4217,
+   "n_dis": 1054,
+   "zayif_uyum": 0.8861480075901328
+  },
+  {
+   "seed": 1,
+   "kat": 4,
+   "n_egit": 4216,
+   "n_dis": 1055,
+   "zayif_uyum": 0.8663507109004739
+  },
+  {
+   "seed": 1,
+   "kat": 5,
+   "n_egit": 4217,
+   "n_dis": 1054,
+   "zayif_uyum": 0.881404174573055
+  },
+  {
+   "seed": 2,
+   "kat": 1,
+   "n_egit": 4217,
+   "n_dis": 1054,
+   "zayif_uyum": 0.864326375711575
+  },
+  {
+   "seed": 2,
+   "kat": 2,
+   "n_egit": 4217,
+   "n_dis": 1054,
+   "zayif_uyum": 0.8861480075901328
+  },
+  {
+   "seed": 2,
+   "kat": 3,
+   "n_egit": 4217,
+   "n_dis": 1054,
+   "zayif_uyum": 0.8709677419354839
+  },
+  {
+   "seed": 2,
+   "kat": 4,
+   "n_egit": 4216,
+   "n_dis": 1055,
+   "zayif_uyum": 0.861611374407583
+  },
+  {
+   "seed": 2,
+   "kat": 5,
+   "n_egit": 4217,
+   "n_dis": 1054,
+   "zayif_uyum": 0.8719165085388995
+  },
+  {
+   "seed": 3,
+   "kat": 1,
+   "n_egit": 4217,
+   "n_dis": 1054,
+   "zayif_uyum": 0.8633776091081594
+  },
+  {
+   "seed": 3,
+   "kat": 2,
+   "n_egit": 4217,
+   "n_dis": 1054,
+   "zayif_uyum": 0.8795066413662239
+  },
+  {
+   "seed": 3,
+   "kat": 3,
+   "n_egit": 4217,
+   "n_dis": 1054,
+   "zayif_uyum": 0.8795066413662239
+  },
+  {
+   "seed": 3,
+   "kat": 4,
+   "n_egit": 4216,
+   "n_dis": 1055,
+   "zayif_uyum": 0.8663507109004739
+  },
+  {
+   "seed": 3,
+   "kat": 5,
+   "n_egit": 4217,
+   "n_dis": 1054,
+   "zayif_uyum": 0.864326375711575
+  }
+ ],
+ "oof_zayif_uyum": 0.876304306583191
+}

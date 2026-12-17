@@ -1,0 +1,141 @@
+{
+ "modeller": {
+  "tfidf_temel": 1,
+  "berturkB_py0.3": 5,
+  "berturk_py0.3": 5,
+  "berturkB_py0.5": 5
+ },
+ "n_bootstrap": 2000,
+ "insan_altin": {
+  "n": 193,
+  "eksik": 0,
+  "modeller": {
+   "tfidf_temel": {
+    "makro_f1": 0.8200668149382686,
+    "seed_ss": 0.0,
+    "dogruluk": 0.8290155440414507,
+    "ga95": [
+     0.7602580822430239,
+     0.8669883822879001
+    ],
+    "fark_tfidf_temel": 0.0,
+    "fark_tfidf_temel_ga95": [
+     0.0,
+     0.0
+    ],
+    "fark_tfidf_temel_pozitif_oran": 0.0
+   },
+   "berturkB_py0.3": {
+    "makro_f1": 0.7875183933409853,
+    "seed_ss": 0.007941218674457991,
+    "dogruluk": 0.7958549222797927,
+    "ga95": [
+     0.7279029915944115,
+     0.8373144002736163
+    ],
+    "fark_tfidf_temel": -0.03254842159728333,
+    "fark_tfidf_temel_ga95": [
+     -0.06732249764991761,
+     0.00010750311507230588
+    ],
+    "fark_tfidf_temel_pozitif_oran": 0.026
+   },
+   "berturk_py0.3": {
+    "makro_f1": 0.8198291107072206,
+    "seed_ss": 0.010495542785581622,
+    "dogruluk": 0.8290155440414507,
+    "ga95": [
+     0.7641930983903271,
+     0.8639680692270684
+    ],
+    "fark_tfidf_temel": -0.0002377042310479638,
+    "fark_tfidf_temel_ga95": [
+     -0.03247903912861963,
+     0.034614925308696136
+    ],
+    "fark_tfidf_temel_pozitif_oran": 0.5075
+   },
+   "berturkB_py0.5": {
+    "makro_f1": 0.7965158073505256,
+    "seed_ss": 0.007106429944338567,
+    "dogruluk": 0.8031088082901554,
+    "ga95": [
+     0.7389365534730505,
+     0.8428275198429325
+    ],
+    "fark_tfidf_temel": -0.023551007587742978,
+    "fark_tfidf_temel_ga95": [
+     -0.058573619491128937,
+     0.010515186485817944
+    ],
+    "fark_tfidf_temel_pozitif_oran": 0.092
+   }
+  }
+ },
+ "yz_test": {
+  "n": 929,
+  "eksik": 0,
+  "modeller": {
+   "tfidf_temel": {
+    "makro_f1": 0.8267179023039603,
+    "seed_ss": 0.0,
+    "dogruluk": 0.8320775026910656,
+    "ga95": [
+     0.8018841154801917,
+     0.8481633787390719
+    ],
+    "fark_tfidf_temel": 0.0,
+    "fark_tfidf_temel_ga95": [
+     0.0,
+     0.0
+    ],
+    "fark_tfidf_temel_pozitif_oran": 0.0
+   },
+   "berturkB_py0.3": {
+    "makro_f1": 0.7920422710987194,
+    "seed_ss": 0.005639782673736017,
+    "dogruluk": 0.8006458557588806,
+    "ga95": [
+     0.7663962120878604,
+     0.8159291757376146
+    ],
+    "fark_tfidf_temel": -0.034675631205240864,
+    "fark_tfidf_temel_ga95": [
+     -0.05245087288882084,
+     -0.016761431901688904
+    ],
+    "fark_tfidf_temel_pozitif_oran": 0.0
+   },
+   "berturk_py0.3": {
+    "makro_f1": 0.8112420196822028,
+    "seed_ss": 0.0036590650763438756,
+    "dogruluk": 0.8195909580193756,
+    "ga95": [
+     0.7864522436818473,
+     0.8325981224565531
+    ],
+    "fark_tfidf_temel": -0.015475882621757475,
+    "fark_tfidf_temel_ga95": [
+     -0.032227266988611725,
+     0.0008843312606919246
+    ],
+    "fark_tfidf_temel_pozitif_oran": 0.034
+   },
+   "berturkB_py0.5": {
+    "makro_f1": 0.7958063839567919,
+    "seed_ss": 0.0014546681146876907,
+    "dogruluk": 0.802368137782562,
+    "ga95": [
+     0.7702608029373875,
+     0.8195454991877362
+    ],
+    "fark_tfidf_temel": -0.03091151834716832,
+    "fark_tfidf_temel_ga95": [
+     -0.04831251606099865,
+     -0.01264191607277466
+    ],
+    "fark_tfidf_temel_pozitif_oran": 0.0005
+   }
+  }
+ }
+}

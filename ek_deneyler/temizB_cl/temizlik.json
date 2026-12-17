@@ -1,0 +1,55 @@
+{
+ "yontem": "confident joint",
+ "olasilik_kaynagi": "/home/user1/nlp-ek/oof_berturk/oof_olasilik.jsonl",
+ "C": null,
+ "kat": 5,
+ "esikler": {
+  "abonelik_taahhut": 0.7907383104125738,
+  "fatura_ucretlendirme": 0.7150024444444444,
+  "hesap_uygulama": 0.7581226829268292,
+  "iade_iptal": 0.746421652892562,
+  "kampanya_indirim": 0.8108034682080926,
+  "kargo_teslimat": 0.8297072559366755,
+  "odeme_bankacilik": 0.8250744140625,
+  "teknik_ariza_hizmet": 0.864250495049505,
+  "ulasim_seyahat": 0.9873188605108055,
+  "urun_ariza_kalite": 0.9650836032388664
+ },
+ "dev_dogrulama": {
+  "n_dev": 929,
+  "zayif_yanlis": 215,
+  "supheli": 65,
+  "isabet": 0.7846153846153846,
+  "yakalama": 0.2372093023255814,
+  "taban_yanlis_orani": 0.23143164693218515,
+  "duzeltme_dogru": 42
+ },
+ "train": {
+  "n": 4342,
+  "cikan": 238,
+  "oran": 0.05481345002303086,
+  "sinif_cikan": {
+   "kargo_teslimat": 45,
+   "iade_iptal": 35,
+   "fatura_ucretlendirme": 40,
+   "hesap_uygulama": 25,
+   "odeme_bankacilik": 28,
+   "kampanya_indirim": 18,
+   "teknik_ariza_hizmet": 14,
+   "abonelik_taahhut": 32,
+   "ulasim_seyahat": 1
+  },
+  "sinif_kalan": {
+   "kargo_teslimat": 584,
+   "iade_iptal": 459,
+   "fatura_ucretlendirme": 330,
+   "hesap_uygulama": 314,
+   "kampanya_indirim": 410,
+   "odeme_bankacilik": 394,
+   "teknik_ariza_hizmet": 402,
+   "urun_ariza_kalite": 406,
+   "abonelik_taahhut": 387,
+   "ulasim_seyahat": 418
+  }
+ }
+}

@@ -1,0 +1,19 @@
+nohup: ignoring input
+başlangıç Thu Dec 17 02:36:43 PM +03 2026; GPU boş bellek 23662 MiB
+=== qwen3_8b 14:36 ===
+[W1217 14:37:12.125911810 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 245366784 bytes (free: 187564032, total: 25272844288).
+[W1217 14:37:53.671237395 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 262144000 bytes (free: 135856128, total: 25272844288).
+[W1217 14:38:54.688394319 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 299892736 bytes (free: 82116608, total: 25272844288).
+[W1217 14:39:19.937506314 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 329252864 bytes (free: 320733184, total: 25272844288).
+[W1217 14:39:30.314799299 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 394264576 bytes (free: 370147328, total: 25272844288).
+dev: 943 kayıt, 5.1 dk; harf kütlesi konu 0.999 (min 0.747), aciliyet 1.000; ACIL oranı (0,5) 0.51
+test: 945 kayıt, 5.1 dk; harf kütlesi konu 0.999 (min 0.842), aciliyet 1.000; ACIL oranı (0,5) 0.53
+=== llama31_8b 14:46 ===
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[W1217 14:47:28.576758281 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 260046848 bytes (free: 19398656, total: 25272844288).
+[W1217 14:48:15.300884698 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 283115520 bytes (free: 108593152, total: 25272844288).
+[W1217 14:48:58.274059839 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 325058560 bytes (free: 165543936, total: 25272844288).
+[W1217 14:49:11.350552005 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 398458880 bytes (free: 198311936, total: 25272844288).
+dev: 943 kayıt, 4.0 dk; harf kütlesi konu 0.975 (min 0.685), aciliyet 0.992; ACIL oranı (0,5) 0.52
+test: 945 kayıt, 4.1 dk; harf kütlesi konu 0.974 (min 0.528), aciliyet 0.992; ACIL oranı (0,5) 0.49
+hepsi bitti: Thu Dec 17 02:55:06 PM +03 2026

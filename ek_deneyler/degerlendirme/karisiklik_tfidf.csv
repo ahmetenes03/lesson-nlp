@@ -1,0 +1,12 @@
+,abonelik_taahhut,fatura_ucretlendirme,hesap_uygulama,iade_iptal,kampanya_indirim,kargo_teslimat,musteri_hizmetleri,odeme_bankacilik,teknik_ariza_hizmet,ulasim_seyahat,urun_ariza_kalite
+abonelik_taahhut,17,0,1,2,3,0,0,0,1,0,0
+fatura_ucretlendirme,1,11,0,1,0,1,0,5,0,0,0
+hesap_uygulama,0,1,10,1,2,0,0,2,0,0,0
+iade_iptal,0,0,0,18,3,0,0,1,0,0,0
+kampanya_indirim,0,0,1,0,14,0,0,0,0,0,0
+kargo_teslimat,0,0,0,2,0,20,0,0,0,0,1
+musteri_hizmetleri,0,0,1,1,0,3,0,1,0,1,0
+odeme_bankacilik,0,1,1,0,0,0,0,11,0,0,0
+teknik_ariza_hizmet,1,0,0,0,0,0,0,0,19,0,0
+ulasim_seyahat,0,0,0,0,0,0,0,0,0,18,0
+urun_ariza_kalite,0,0,0,2,0,0,0,0,0,0,21

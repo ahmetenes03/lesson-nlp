@@ -1,0 +1,55 @@
+{
+ "yontem": "p(zayıf etiket) < 0.3",
+ "C": 4.0,
+ "kat": 5,
+ "esikler": {
+  "abonelik_taahhut": 0.6942618082224963,
+  "fatura_ucretlendirme": 0.6495305322583645,
+  "hesap_uygulama": 0.6968084408914399,
+  "iade_iptal": 0.6198752284393112,
+  "kampanya_indirim": 0.7199891092632582,
+  "kargo_teslimat": 0.7660608880489207,
+  "odeme_bankacilik": 0.7063168812533207,
+  "teknik_ariza_hizmet": 0.8281823767211779,
+  "ulasim_seyahat": 0.9137429213777953,
+  "urun_ariza_kalite": 0.891961548020529
+ },
+ "dev_dogrulama": {
+  "n_dev": 929,
+  "zayif_yanlis": 215,
+  "supheli": 101,
+  "isabet": 0.8316831683168316,
+  "yakalama": 0.39069767441860465,
+  "taban_yanlis_orani": 0.23143164693218515,
+  "duzeltme_dogru": 40
+ },
+ "train": {
+  "n": 4342,
+  "cikan": 462,
+  "oran": 0.10640257945647168,
+  "sinif_cikan": {
+   "kargo_teslimat": 65,
+   "iade_iptal": 70,
+   "fatura_ucretlendirme": 69,
+   "hesap_uygulama": 60,
+   "kampanya_indirim": 58,
+   "odeme_bankacilik": 51,
+   "teknik_ariza_hizmet": 29,
+   "urun_ariza_kalite": 10,
+   "abonelik_taahhut": 47,
+   "ulasim_seyahat": 3
+  },
+  "sinif_kalan": {
+   "kargo_teslimat": 564,
+   "iade_iptal": 424,
+   "fatura_ucretlendirme": 301,
+   "kampanya_indirim": 370,
+   "hesap_uygulama": 279,
+   "odeme_bankacilik": 371,
+   "teknik_ariza_hizmet": 387,
+   "urun_ariza_kalite": 396,
+   "abonelik_taahhut": 372,
+   "ulasim_seyahat": 416
+  }
+ }
+}

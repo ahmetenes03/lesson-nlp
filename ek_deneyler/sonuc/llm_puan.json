@@ -1,0 +1,114 @@
+{
+ "qwen3_8b": {
+  "konu_dev": {
+   "n": 943,
+   "yz10_makro_f1": 0.7449108695704797,
+   "yz10_makro_f1_11secenekli": 0.733455259822483,
+   "yz11_makro_f1": 0.6904820187306951,
+   "yz11_dogruluk": 0.7338282078472959,
+   "musteri_hizmetleri": {
+    "gercek": 11,
+    "tahmin": 32,
+    "dogru": 6
+   }
+  },
+  "konu_test": {
+   "n": 945,
+   "yz10_makro_f1": 0.790221311421561,
+   "yz10_makro_f1_11secenekli": 0.7838236404055999,
+   "yz11_makro_f1": 0.7479745136311394,
+   "yz11_dogruluk": 0.783068783068783,
+   "musteri_hizmetleri": {
+    "gercek": 16,
+    "tahmin": 43,
+    "dogru": 12
+   }
+  },
+  "aciliyet_dev_ap": 0.21601731639192692,
+  "aciliyet_yz_test": {
+   "n": 938,
+   "acil": 115,
+   "ap_llm": 0.2547134771747298,
+   "ap_tfidf": 0.56592037012983
+  },
+  "aciliyet_altin": {
+   "n": 198,
+   "acil": 42,
+   "ap_llm": 0.4265881692442716,
+   "ap_tfidf": 0.6992296991925746,
+   "ap_llm_ga95": [
+    0.32583295928272277,
+    0.5370854587251176
+   ],
+   "fark_ga95": [
+    -0.39293882616088066,
+    -0.15711670786648302
+   ],
+   "P_fark_pozitif": 0.0,
+   "karar_0.5": {
+    "TP": 37,
+    "FP": 63,
+    "FN": 5,
+    "kesinlik": 0.37,
+    "duyarlilik": 0.8809523809523809
+   },
+   "tfidf_kacirilan_27_yakalanan": 23
+  }
+ },
+ "llama31_8b": {
+  "konu_dev": {
+   "n": 943,
+   "yz10_makro_f1": 0.7463811254310622,
+   "yz10_makro_f1_11secenekli": 0.7450532637163381,
+   "yz11_makro_f1": 0.7114059630086154,
+   "yz11_dogruluk": 0.7401908801696713,
+   "musteri_hizmetleri": {
+    "gercek": 11,
+    "tahmin": 36,
+    "dogru": 9
+   }
+  },
+  "konu_test": {
+   "n": 945,
+   "yz10_makro_f1": 0.7760568070623899,
+   "yz10_makro_f1_11secenekli": 0.7689386321088868,
+   "yz11_makro_f1": 0.7325449331068362,
+   "yz11_dogruluk": 0.764021164021164,
+   "musteri_hizmetleri": {
+    "gercek": 16,
+    "tahmin": 53,
+    "dogru": 13
+   }
+  },
+  "aciliyet_dev_ap": 0.3355563039709908,
+  "aciliyet_yz_test": {
+   "n": 938,
+   "acil": 115,
+   "ap_llm": 0.3563751873321315,
+   "ap_tfidf": 0.56592037012983
+  },
+  "aciliyet_altin": {
+   "n": 198,
+   "acil": 42,
+   "ap_llm": 0.48004354013921424,
+   "ap_tfidf": 0.6992296991925746,
+   "ap_llm_ga95": [
+    0.34786567213504577,
+    0.6365916296308756
+   ],
+   "fark_ga95": [
+    -0.36733084631666624,
+    -0.06331919662167167
+   ],
+   "P_fark_pozitif": 0.0045,
+   "karar_0.5": {
+    "TP": 33,
+    "FP": 65,
+    "FN": 9,
+    "kesinlik": 0.336734693877551,
+    "duyarlilik": 0.7857142857142857
+   },
+   "tfidf_kacirilan_27_yakalanan": 21
+  }
+ }
+}

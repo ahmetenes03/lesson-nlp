@@ -1,0 +1,86 @@
+{
+ "tfidf": {
+  "makro_f1_10": 0.8154533846013396,
+  "makro_f1_11": 0.7282137980139324,
+  "dogruluk_10": 0.8238341968911918,
+  "mcnemar_tfidf": {
+   "yalniz_tfidf_dogru": 0,
+   "yalniz_model_dogru": 0,
+   "p": 1.0
+  }
+ },
+ "berturk_cpu_L256": {
+  "makro_f1_10": 0.7980624705464543,
+  "makro_f1_11": 0.7126035476768615,
+  "dogruluk_10": 0.8082901554404145,
+  "mcnemar_tfidf": {
+   "yalniz_tfidf_dogru": 10,
+   "yalniz_model_dogru": 7,
+   "p": 0.629058837890625
+  }
+ },
+ "gpu_s1": {
+  "makro_f1_10": 0.7640055232898539,
+  "makro_f1_11": 0.68391174180713,
+  "dogruluk_10": 0.772020725388601,
+  "mcnemar_tfidf": {
+   "yalniz_tfidf_dogru": 14,
+   "yalniz_model_dogru": 4,
+   "p": 0.0308837890625
+  }
+ },
+ "gpu_s2": {
+  "makro_f1_10": 0.8032352326451939,
+  "makro_f1_11": 0.717297677037958,
+  "dogruluk_10": 0.8134715025906736,
+  "mcnemar_tfidf": {
+   "yalniz_tfidf_dogru": 9,
+   "yalniz_model_dogru": 7,
+   "p": 0.803619384765625
+  }
+ },
+ "gpu_s3": {
+  "makro_f1_10": 0.7935154478685761,
+  "makro_f1_11": 0.7083258551192327,
+  "dogruluk_10": 0.7979274611398963,
+  "mcnemar_tfidf": {
+   "yalniz_tfidf_dogru": 13,
+   "yalniz_model_dogru": 8,
+   "p": 0.38331031799316406
+  }
+ },
+ "gpu_s4": {
+  "makro_f1_10": 0.7902610996089257,
+  "makro_f1_11": 0.7058648978652362,
+  "dogruluk_10": 0.7979274611398963,
+  "mcnemar_tfidf": {
+   "yalniz_tfidf_dogru": 11,
+   "yalniz_model_dogru": 6,
+   "p": 0.332305908203125
+  }
+ },
+ "gpu_s5": {
+  "makro_f1_10": 0.7859853195739539,
+  "makro_f1_11": 0.702531515078758,
+  "dogruluk_10": 0.7979274611398963,
+  "mcnemar_tfidf": {
+   "yalniz_tfidf_dogru": 12,
+   "yalniz_model_dogru": 7,
+   "p": 0.359283447265625
+  }
+ },
+ "gpu_ortalama": {
+  "makro_f1_10": [
+   0.7874005245973007,
+   0.01453996257222035
+  ],
+  "makro_f1_11": [
+   0.703586337381663,
+   0.012286761804320808
+  ],
+  "dogruluk_10": [
+   0.7958549222797927,
+   0.014927316363614447
+  ]
+ }
+}

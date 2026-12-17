@@ -1,0 +1,377 @@
+GPU işi bitti, başlıyorum: Thu Dec 17 10:43:22 AM +03 2026
+=== temiz_cl seed 1 10:43 ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 30930.76it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: dbmdz/bert-base-turkish-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (566 > 512). Running this sequence through the model will result in indexing errors
+[berturk_metin_markasiz_L512_yz_ce_s1] cihaz cuda; train 4185 dev 943 (seçim yz: 932) test 945; kesilen metin oranı train 1.3% test 1.5%
+epoch 1 dev makro F1 (yz) = 0.8016
+epoch 2 dev makro F1 (yz) = 0.7991
+epoch 3 dev makro F1 (yz) = 0.8007
+epoch 4 dev makro F1 (yz) = 0.7952
+bitti [berturk_metin_markasiz_L512_yz_ce_s1]: seçilen epoch 1, test makro F1 (zayıf) = 0.8457, toplam 1.3 dk
+=== temiz_cl seed 2 10:44 ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 30090.00it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: dbmdz/bert-base-turkish-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (566 > 512). Running this sequence through the model will result in indexing errors
+[berturk_metin_markasiz_L512_yz_ce_s2] cihaz cuda; train 4185 dev 943 (seçim yz: 932) test 945; kesilen metin oranı train 1.3% test 1.5%
+epoch 1 dev makro F1 (yz) = 0.7709
+epoch 2 dev makro F1 (yz) = 0.8068
+epoch 3 dev makro F1 (yz) = 0.8066
+epoch 4 dev makro F1 (yz) = 0.8023
+bitti [berturk_metin_markasiz_L512_yz_ce_s2]: seçilen epoch 2, test makro F1 (zayıf) = 0.8552, toplam 1.3 dk
+=== temiz_cl seed 3 10:46 ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 30336.07it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: dbmdz/bert-base-turkish-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (566 > 512). Running this sequence through the model will result in indexing errors
+[berturk_metin_markasiz_L512_yz_ce_s3] cihaz cuda; train 4185 dev 943 (seçim yz: 932) test 945; kesilen metin oranı train 1.3% test 1.5%
+epoch 1 dev makro F1 (yz) = 0.7740
+epoch 2 dev makro F1 (yz) = 0.8235
+epoch 3 dev makro F1 (yz) = 0.7970
+epoch 4 dev makro F1 (yz) = 0.8014
+bitti [berturk_metin_markasiz_L512_yz_ce_s3]: seçilen epoch 2, test makro F1 (zayıf) = 0.8676, toplam 1.3 dk
+=== temiz_cl seed 4 10:47 ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 30254.69it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: dbmdz/bert-base-turkish-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (566 > 512). Running this sequence through the model will result in indexing errors
+[berturk_metin_markasiz_L512_yz_ce_s4] cihaz cuda; train 4185 dev 943 (seçim yz: 932) test 945; kesilen metin oranı train 1.3% test 1.5%
+epoch 1 dev makro F1 (yz) = 0.7940
+epoch 2 dev makro F1 (yz) = 0.7997
+epoch 3 dev makro F1 (yz) = 0.8082
+epoch 4 dev makro F1 (yz) = 0.8070
+bitti [berturk_metin_markasiz_L512_yz_ce_s4]: seçilen epoch 3, test makro F1 (zayıf) = 0.8615, toplam 1.3 dk
+=== temiz_cl seed 5 10:49 ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 24657.80it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: dbmdz/bert-base-turkish-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (566 > 512). Running this sequence through the model will result in indexing errors
+[berturk_metin_markasiz_L512_yz_ce_s5] cihaz cuda; train 4185 dev 943 (seçim yz: 932) test 945; kesilen metin oranı train 1.3% test 1.5%
+epoch 1 dev makro F1 (yz) = 0.7967
+epoch 2 dev makro F1 (yz) = 0.7996
+epoch 3 dev makro F1 (yz) = 0.8024
+epoch 4 dev makro F1 (yz) = 0.8057
+bitti [berturk_metin_markasiz_L512_yz_ce_s5]: seçilen epoch 4, test makro F1 (zayıf) = 0.8611, toplam 1.3 dk
+=== temiz_py0.3 seed 1 10:50 ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 27739.00it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: dbmdz/bert-base-turkish-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (543 > 512). Running this sequence through the model will result in indexing errors
+[berturk_metin_markasiz_L512_yz_ce_s1] cihaz cuda; train 3880 dev 943 (seçim yz: 932) test 945; kesilen metin oranı train 1.2% test 1.5%
+epoch 1 dev makro F1 (yz) = 0.7863
+epoch 2 dev makro F1 (yz) = 0.8146
+epoch 3 dev makro F1 (yz) = 0.8179
+epoch 4 dev makro F1 (yz) = 0.8103
+bitti [berturk_metin_markasiz_L512_yz_ce_s1]: seçilen epoch 3, test makro F1 (zayıf) = 0.8493, toplam 1.2 dk
+=== temiz_py0.3 seed 2 10:51 ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 25158.74it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: dbmdz/bert-base-turkish-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (543 > 512). Running this sequence through the model will result in indexing errors
+[berturk_metin_markasiz_L512_yz_ce_s2] cihaz cuda; train 3880 dev 943 (seçim yz: 932) test 945; kesilen metin oranı train 1.2% test 1.5%
+epoch 1 dev makro F1 (yz) = 0.8078
+epoch 2 dev makro F1 (yz) = 0.8088
+epoch 3 dev makro F1 (yz) = 0.8206
+epoch 4 dev makro F1 (yz) = 0.8130
+bitti [berturk_metin_markasiz_L512_yz_ce_s2]: seçilen epoch 3, test makro F1 (zayıf) = 0.8569, toplam 1.2 dk
+=== temiz_py0.3 seed 3 10:53 ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 29741.54it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: dbmdz/bert-base-turkish-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (543 > 512). Running this sequence through the model will result in indexing errors
+[berturk_metin_markasiz_L512_yz_ce_s3] cihaz cuda; train 3880 dev 943 (seçim yz: 932) test 945; kesilen metin oranı train 1.2% test 1.5%
+epoch 1 dev makro F1 (yz) = 0.8137
+epoch 2 dev makro F1 (yz) = 0.8288
+epoch 3 dev makro F1 (yz) = 0.8102
+epoch 4 dev makro F1 (yz) = 0.8145
+bitti [berturk_metin_markasiz_L512_yz_ce_s3]: seçilen epoch 2, test makro F1 (zayıf) = 0.8603, toplam 1.2 dk
+=== temiz_py0.3 seed 4 10:54 ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 29089.55it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: dbmdz/bert-base-turkish-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (543 > 512). Running this sequence through the model will result in indexing errors
+[berturk_metin_markasiz_L512_yz_ce_s4] cihaz cuda; train 3880 dev 943 (seçim yz: 932) test 945; kesilen metin oranı train 1.2% test 1.5%
+epoch 1 dev makro F1 (yz) = 0.8132
+epoch 2 dev makro F1 (yz) = 0.8215
+epoch 3 dev makro F1 (yz) = 0.8126
+epoch 4 dev makro F1 (yz) = 0.8128
+bitti [berturk_metin_markasiz_L512_yz_ce_s4]: seçilen epoch 2, test makro F1 (zayıf) = 0.8552, toplam 1.2 dk
+=== temiz_py0.3 seed 5 10:55 ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 26383.44it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: dbmdz/bert-base-turkish-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (543 > 512). Running this sequence through the model will result in indexing errors
+[berturk_metin_markasiz_L512_yz_ce_s5] cihaz cuda; train 3880 dev 943 (seçim yz: 932) test 945; kesilen metin oranı train 1.2% test 1.5%
+epoch 1 dev makro F1 (yz) = 0.7996
+epoch 2 dev makro F1 (yz) = 0.8195
+epoch 3 dev makro F1 (yz) = 0.8098
+epoch 4 dev makro F1 (yz) = 0.8190
+bitti [berturk_metin_markasiz_L512_yz_ce_s5]: seçilen epoch 2, test makro F1 (zayıf) = 0.8460, toplam 1.2 dk
+=== temiz_py0.5 seed 1 10:57 ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 28161.09it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: dbmdz/bert-base-turkish-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (543 > 512). Running this sequence through the model will result in indexing errors
+[berturk_metin_markasiz_L512_yz_ce_s1] cihaz cuda; train 3568 dev 943 (seçim yz: 932) test 945; kesilen metin oranı train 1.2% test 1.5%
+epoch 1 dev makro F1 (yz) = 0.8035
+epoch 2 dev makro F1 (yz) = 0.7922
+epoch 3 dev makro F1 (yz) = 0.8135
+epoch 4 dev makro F1 (yz) = 0.8152
+bitti [berturk_metin_markasiz_L512_yz_ce_s1]: seçilen epoch 4, test makro F1 (zayıf) = 0.8604, toplam 1.1 dk
+=== temiz_py0.5 seed 2 10:58 ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 29857.50it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: dbmdz/bert-base-turkish-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (543 > 512). Running this sequence through the model will result in indexing errors
+[berturk_metin_markasiz_L512_yz_ce_s2] cihaz cuda; train 3568 dev 943 (seçim yz: 932) test 945; kesilen metin oranı train 1.2% test 1.5%
+epoch 1 dev makro F1 (yz) = 0.7869
+epoch 2 dev makro F1 (yz) = 0.8142
+epoch 3 dev makro F1 (yz) = 0.8153
+epoch 4 dev makro F1 (yz) = 0.8169
+bitti [berturk_metin_markasiz_L512_yz_ce_s2]: seçilen epoch 4, test makro F1 (zayıf) = 0.8560, toplam 1.1 dk
+=== temiz_py0.5 seed 3 10:59 ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 30124.75it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: dbmdz/bert-base-turkish-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (543 > 512). Running this sequence through the model will result in indexing errors
+[berturk_metin_markasiz_L512_yz_ce_s3] cihaz cuda; train 3568 dev 943 (seçim yz: 932) test 945; kesilen metin oranı train 1.2% test 1.5%
+epoch 1 dev makro F1 (yz) = 0.7928
+epoch 2 dev makro F1 (yz) = 0.8190
+epoch 3 dev makro F1 (yz) = 0.8091
+epoch 4 dev makro F1 (yz) = 0.8118
+bitti [berturk_metin_markasiz_L512_yz_ce_s3]: seçilen epoch 2, test makro F1 (zayıf) = 0.8568, toplam 1.1 dk
+=== temiz_py0.5 seed 4 11:00 ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 27229.52it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: dbmdz/bert-base-turkish-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (543 > 512). Running this sequence through the model will result in indexing errors
+[berturk_metin_markasiz_L512_yz_ce_s4] cihaz cuda; train 3568 dev 943 (seçim yz: 932) test 945; kesilen metin oranı train 1.2% test 1.5%
+epoch 1 dev makro F1 (yz) = 0.8171
+epoch 2 dev makro F1 (yz) = 0.7959
+epoch 3 dev makro F1 (yz) = 0.8105
+epoch 4 dev makro F1 (yz) = 0.8155
+bitti [berturk_metin_markasiz_L512_yz_ce_s4]: seçilen epoch 1, test makro F1 (zayıf) = 0.8439, toplam 1.1 dk
+=== temiz_py0.5 seed 5 11:02 ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 28317.78it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: dbmdz/bert-base-turkish-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (543 > 512). Running this sequence through the model will result in indexing errors
+[berturk_metin_markasiz_L512_yz_ce_s5] cihaz cuda; train 3568 dev 943 (seçim yz: 932) test 945; kesilen metin oranı train 1.2% test 1.5%
+epoch 1 dev makro F1 (yz) = 0.8056
+epoch 2 dev makro F1 (yz) = 0.8100
+epoch 3 dev makro F1 (yz) = 0.8189
+epoch 4 dev makro F1 (yz) = 0.8132
+bitti [berturk_metin_markasiz_L512_yz_ce_s5]: seçilen epoch 3, test makro F1 (zayıf) = 0.8489, toplam 1.1 dk
+hepsi bitti: Thu Dec 17 11:03:24 AM +03 2026

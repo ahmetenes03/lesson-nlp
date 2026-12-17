@@ -1,0 +1,113 @@
+{
+ "yontem": "berturk",
+ "model": "dbmdz/bert-base-turkish-cased",
+ "model_surumu": "b6e1de16c983e0f2c70664591ea3f22810072608",
+ "alan": "metin_markasiz",
+ "max_len": 512,
+ "epoch": 4,
+ "lr": 3e-05,
+ "batch": 16,
+ "birikim": 1,
+ "seed": 4,
+ "secim": "yz",
+ "kayip": "ce",
+ "gce_q": null,
+ "cihaz": "cuda",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "kesilen_oran": {
+  "train": 0.011771300448430493,
+  "test": 0.014814814814814815
+ },
+ "gecmis": [
+  {
+   "epoch": 1,
+   "dev_makro_f1_yz": 0.8171032777859054,
+   "dakika": 0.3
+  },
+  {
+   "epoch": 2,
+   "dev_makro_f1_yz": 0.7959170850106323,
+   "dakika": 0.6
+  },
+  {
+   "epoch": 3,
+   "dev_makro_f1_yz": 0.8104909233868423,
+   "dakika": 0.8
+  },
+  {
+   "epoch": 4,
+   "dev_makro_f1_yz": 0.8155367767387315,
+   "dakika": 1.1
+  }
+ ],
+ "secilen_epoch": 1,
+ "egitim_dk": 1.1,
+ "n_train": 3568,
+ "test_zayif": {
+  "n": 938,
+  "dogruluk": 0.8443496801705757,
+  "makro_f1": 0.843882452560304,
+  "sinif": {
+   "abonelik_taahhut": {
+    "kesinlik": 0.7102803738317757,
+    "duyarlilik": 0.8539325842696629,
+    "f1": 0.7755102040816326,
+    "destek": 89
+   },
+   "fatura_ucretlendirme": {
+    "kesinlik": 0.8870967741935484,
+    "duyarlilik": 0.6707317073170732,
+    "f1": 0.7638888888888888,
+    "destek": 82
+   },
+   "hesap_uygulama": {
+    "kesinlik": 0.8769230769230769,
+    "duyarlilik": 0.7916666666666666,
+    "f1": 0.8321167883211679,
+    "destek": 72
+   },
+   "iade_iptal": {
+    "kesinlik": 0.7008547008547008,
+    "duyarlilik": 0.7961165048543689,
+    "f1": 0.7454545454545455,
+    "destek": 103
+   },
+   "kampanya_indirim": {
+    "kesinlik": 0.8390804597701149,
+    "duyarlilik": 0.776595744680851,
+    "f1": 0.8066298342541437,
+    "destek": 94
+   },
+   "kargo_teslimat": {
+    "kesinlik": 0.8832116788321168,
+    "duyarlilik": 0.8642857142857143,
+    "f1": 0.8736462093862816,
+    "destek": 140
+   },
+   "odeme_bankacilik": {
+    "kesinlik": 0.8131868131868132,
+    "duyarlilik": 0.8222222222222222,
+    "f1": 0.8176795580110497,
+    "destek": 90
+   },
+   "teknik_ariza_hizmet": {
+    "kesinlik": 0.8829787234042553,
+    "duyarlilik": 0.9222222222222223,
+    "f1": 0.9021739130434783,
+    "destek": 90
+   },
+   "ulasim_seyahat": {
+    "kesinlik": 1.0,
+    "duyarlilik": 0.9887640449438202,
+    "f1": 0.9943502824858758,
+    "destek": 89
+   },
+   "urun_ariza_kalite": {
+    "kesinlik": 0.9222222222222223,
+    "duyarlilik": 0.9325842696629213,
+    "f1": 0.9273743016759777,
+    "destek": 89
+   }
+  }
+ }
+}

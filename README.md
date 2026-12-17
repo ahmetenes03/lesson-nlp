@@ -9,6 +9,23 @@ Serbest metinli Türkçe bir şikayeti okuyup **konusunu** (11 kategori: kargo/t
 - Veri toplama yöntemi ve kullanım koşulları: [docs/veri.md](docs/veri.md)
 - Literatür taraması: [docs/literatur.md](docs/literatur.md)
 
+## Sonuçlar (özet)
+
+Konu sınıflandırma, makro-F1 (10 sınıf). "İnsan altın" = 3 ekip üyesinin bağımsız etiketlediği 200 test kaydının çoğunluk oyu (kategori Fleiss κ 0,908). BERTurk / XLM-R satırları 5 seed ortalaması.
+
+| Model | YZ test etiketi (n=929) | İnsan altın (n=193) |
+|---|---|---|
+| **TF-IDF + Lojistik Regresyon** | **0,827** | **0,820** |
+| BERTurk (max_len 512) | 0,788 | 0,787 |
+| BERTurk + GCE (gürültüye dayanıklı kayıp) | 0,794 | 0,794 |
+| XLM-RoBERTa-large | 0,794 | 0,805 |
+| BERTurk, TF-IDF ile ayıklanmış eğitim etiketiyle | 0,811 | 0,820 |
+| Qwen3-8B, eğitimsiz (yönerge istem olarak) | 0,790 | 0,746 |
+
+- **Ana bulgu:** Eğitim etiketi gürültülü (koleksiyon sayfasından türetildi; her 4 kayıttan ~1'i yanlış). Güçlü modeller bu gürültüyü izliyor: zayıf etikete göre BERTurk önde, doğru etikete göre TF-IDF önde. Ayrı bir modelle ayıklanan etiketler BERTurk'e 2–3 puan kazandırıyor; BERTurk kendi ayıklamasından kazanmıyor.
+- **Aciliyet** (insan altın, n=198, 42 ACIL): ortalama kesinlik TF-IDF + LR 0,70, BERTurk 0,57, konuya dayalı kural 0,32, rastgele 0,21.
+- Ayrıntı: [docs/sonuclar.md](docs/sonuclar.md), GPU özeti [docs/gpu_ozet.md](docs/gpu_ozet.md), ek deneyler [ek_deneyler/](ek_deneyler/README.md).
+
 ## Veri bu repoda yok (bilerek)
 
 Şikayet metinleri gerçek kişilerin yazdığı metinlerdir. Ham veri, kişisel veri içeren dosyalar ve model ağırlıkları **git'e girmez** (`data/`, `outputs/`, `models/`, `paylasim/` `.gitignore`'da). Eğitim için gereken maskeli veri paketi ekip içinde **elden** (USB / yerel ağ) paylaşılır; GitHub'a, açık bir Drive linkine ya da herhangi bir dış servise konmaz.

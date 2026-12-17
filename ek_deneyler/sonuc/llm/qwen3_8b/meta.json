@@ -1,0 +1,69 @@
+{
+ "model": "Qwen/Qwen3-8B",
+ "max_metin": 1500,
+ "batch": 8,
+ "limit": 0,
+ "on_ek": "",
+ "istem_konu": "Türkçe tüketici şikayetlerini etiketliyorsun. Metinlerde kişisel veriler [TELEFON], [NO], [AD] gibi; marka adları [MARKA] olarak maskelidir.\n\nGörev: şikayetin ANA KONUSUNU seç.\nKural: Şikayetin asıl olayını, yani müşterinin çözülmesini istediği sorunu etiketle; çözüm arayışı sırasında yaşanan ikincil sorunları değil.\nÖrnek: \"Kargom gelmedi, müşteri hizmetlerine de ulaşamadım.\" → kargo_teslimat. Müşteri hizmetlerine ulaşamamak yalnızca çözüm girişimidir.\n\nSeçenekler:\nA) kargo_teslimat: Gönderinin taşınması: gecikme, kayıp, teslim edilmedi denip edilmemesi, kurye veya şube davranışı, taşımada hasar, adres sorunu, kargo takibi.\nB) iade_iptal: İade, iptal, değişim veya para iadesi süreci: iade reddi, iade parasının yatmaması, iptal edilmeyen sipariş, yanlış/eksik ürün gönderilip iade ya da değişim istenmesi.\nC) fatura_ucretlendirme: Faturadaki ya da tahsil edilen tutarın yanlış veya beklenmedik olması: aşım ücreti, çift fatura, haberi olmadan yansıyan ücret.\nD) abonelik_taahhut: Sözleşme ve tarife: taahhüt, cayma bedeli, tarife veya paket değişikliği, hat ya da numara taşıma, abonelik iptali, nakil. (Tutar sözleşmeden kaynaklanıyorsa bu seçenek.)\nE) teknik_ariza_hizmet: Hizmetin çalışmaması: internet kesintisi, düşük hız, şebeke/çekim sorunu, altyapı, arıza kaydının çözülmemesi.\nF) urun_ariza_kalite: Fiziksel ürünün arızası ya da kalitesizliği: beyaz eşya, televizyon, telefon; servis ve garanti süreci de dahil.\nG) kampanya_indirim: Vaat edilen indirim, kupon, puan, hediye çeki ya da kampanyanın uygulanmaması.\nH) hesap_uygulama: Hesap, üyelik, giriş/şifre, hesabın kapatılması, uygulama veya site hatası.\nI) odeme_bankacilik: Ödeme, kart ve bankacılık: kart işlemi, harcama itirazı, yetkisiz çekim, kredi, ödeme alınamaması, mobil ödeme.\nJ) ulasim_seyahat: Uçuş rötarı veya iptali, bagaj, bilet, check-in, kayıp eşya.\nK) musteri_hizmetleri: Yalnızca temsilcinin davranışı ya da çağrı merkezinin kendisi asıl sorunsa: kaba davranış, yanlış bilgi verilmesi, kişisel bilginin başkasına iletilmesi, ulaşılamamanın kendisinin şikayet konusu olması.\n\nİki sorun eşit ağırlıktaysa daha baskın olanı seç. Hiçbiri tam uymuyorsa en yakınını seç.\n\nKurgu örnekler:\n\"Kargom iki gün gecikti. Müşteri hizmetlerini de aradım. Ne zaman gelecek?\" → A\n\"Ücret iade edildi ama temsilci kart bilgilerimi başka müşteriye gönderdi, kart hâlâ açık.\" → K\n\"İade ettiğim ürünün parası 3 haftadır yatmadı.\" → B\n\"Faturama her ay izinsiz 150 TL ek paket yansıyor, bu ay da kesildi.\" → C\n\nCevap olarak yalnızca seçeneğin harfini yaz (A–K).",
+ "istem_aciliyet": "Türkçe tüketici şikayetlerini etiketliyorsun. Metinlerde kişisel veriler [TELEFON], [NO], [AD] gibi; marka adları [MARKA] olarak maskelidir.\n\nGörev: şikayetin ACİLİYETİNİ belirle.\nTemel soru: Bu şikayet bugün ele alınmazsa, metinde anlatılan somut zarar artacak ya da geri dönülmez hâle gelecek mi?\nÖfke, büyük harf, ünlem ya da \"acil\" kelimesi tek başına aciliyet değildir. Sakin yazılmış bir metin de acil olabilir.\n\nA) ACIL: metinde aşağıdakilerden en az biri açıkça anlatılıyor:\n1. Süren para kaybı: devam eden yetkisiz çekim, kartın hâlâ açık olması, tekrarlayan haksız tahsilat, dolandırıcılık şüphesi.\n2. Güvenlik veya kişisel veri: kişisel bilgilerin başkasına gitmesi, hesabın ele geçirilmesi.\n3. Sağlık ya da güvenlik riski: ilaç, tıbbi cihaz, bebek ürünü, gaz kaçağı, yangın veya elektrik tehlikesi taşıyan arıza.\n4. Yakın son tarih: yarınki uçuş, bozulacak ürün, sınav veya ameliyat gibi ertelenemeyecek bir tarih ve kaçırılırsa ortaya çıkacak sonuç belli.\n5. Temel hizmetin tamamen kesilmesi ve ağır sonucu: örneğin günlerdir internet yok ve kişi işini yapamıyor; buzdolabı bozuk ve yiyecekler bozuluyor.\n6. Savunmasız kişi: yaşlı, hasta ya da bebek etkileniyor ve gecikme zararı büyütüyor.\n\nB) NORMAL: örneğin kapanmış, geçmişte kalmış bir zarar için iade veya tazmin talebi; somut sonucu belirtilmeyen gecikme; bilgi talebi; kampanya ya da kupon anlaşmazlığı; rutin arıza bildirimi; öfkeli ama rutin şikayetler.\n\nKurgu örnekler:\n\"Kargom iki gün gecikti. Müşteri hizmetlerini de aradım. Ne zaman gelecek?\" → B (gecikmenin somut sonucu yok)\n\"Kargodaki ilacın yarın sabahki dozuna yetişmesi gerek, başka yerden bulamıyorum.\" → A (sağlık riski, yakın son tarih)\n\"İade ettiğim ürünün parası 3 haftadır yatmadı.\" → B (kapanmamış ama artmayan alacak)\n\"Faturama her ay izinsiz 150 TL ek paket yansıyor, bu ay da kesildi.\" → A (tekrarlayan, süren tahsilat)\n\nCevap olarak yalnızca harfi yaz: A (ACIL) ya da B (NORMAL).",
+ "bolumler": {
+  "dev": {
+   "n": 943,
+   "kesilen_oran": 0.0,
+   "dakika": 5.1,
+   "harf_kutlesi_konu": {
+    "ort": 0.998945008595953,
+    "min": 0.7467619180679321,
+    "p05": 0.9968273103237152
+   },
+   "harf_kutlesi_aciliyet": {
+    "ort": 0.9999999949434023,
+    "min": 0.9999999403953552,
+    "p05": 0.9999999403953552
+   },
+   "tahmin11_dagilimi": {
+    "kargo_teslimat": 112,
+    "iade_iptal": 115,
+    "fatura_ucretlendirme": 67,
+    "abonelik_taahhut": 156,
+    "teknik_ariza_hizmet": 66,
+    "urun_ariza_kalite": 153,
+    "kampanya_indirim": 69,
+    "hesap_uygulama": 32,
+    "odeme_bankacilik": 56,
+    "ulasim_seyahat": 85,
+    "musteri_hizmetleri": 32
+   },
+   "acil_oran_0.5": 0.513255567338282
+  },
+  "test": {
+   "n": 945,
+   "kesilen_oran": 0.0,
+   "dakika": 5.1,
+   "harf_kutlesi_konu": {
+    "ort": 0.9993501600765047,
+    "min": 0.8422673940658569,
+    "p05": 0.9976282000541687
+   },
+   "harf_kutlesi_aciliyet": {
+    "ort": 0.9999999952063989,
+    "min": 0.9999999403953552,
+    "p05": 0.9999999403953552
+   },
+   "tahmin11_dagilimi": {
+    "kargo_teslimat": 130,
+    "iade_iptal": 98,
+    "fatura_ucretlendirme": 76,
+    "abonelik_taahhut": 147,
+    "teknik_ariza_hizmet": 73,
+    "urun_ariza_kalite": 139,
+    "kampanya_indirim": 69,
+    "hesap_uygulama": 33,
+    "odeme_bankacilik": 56,
+    "ulasim_seyahat": 81,
+    "musteri_hizmetleri": 43
+   },
+   "acil_oran_0.5": 0.5322751322751322
+  }
+ }
+}

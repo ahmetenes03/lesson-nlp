@@ -1,0 +1,85 @@
+Hizalama OK: 200 satır, Sıra ve metin 3 dosyada aynı.
+
+Boş/geçersiz etiket: 0 satır (hesaptan çıkarıldı).
+
+== Kategori ==
+  Emre-Mert: ham uyum %91.0, Cohen κ = 0.900 (almost perfect), n=200
+    en çok karışan çiftler: abonelik_taahhut↔teknik_ariza_hizmet (3), iade_iptal↔kargo_teslimat (3), iade_iptal↔urun_ariza_kalite (2), fatura_ucretlendirme↔odeme_bankacilik (1), hesap_uygulama↔odeme_bankacilik (1), iade_iptal↔odeme_bankacilik (1)
+    karışıklık matrisi (satır Emre / sütun Mert):
+      Mert                  abonelik_taahhut  fatura_ucretlendirme  hesap_uygulama  iade_iptal  kampanya_indirim  kargo_teslimat  musteri_hizmetleri  odeme_bankacilik  teknik_ariza_hizmet  ulasim_seyahat  urun_ariza_kalite
+      Emre                                                                                                                                                                                                                    
+      abonelik_taahhut                    23                     1               0           0                 0               1                   0                 0                    3               0                  0
+      fatura_ucretlendirme                 0                    18               0           0                 0               0                   0                 1                    0               0                  0
+      hesap_uygulama                       0                     0              15           0                 1               0                   0                 0                    0               0                  0
+      iade_iptal                           0                     0               0          19                 0               1                   0                 1                    0               0                  1
+      kampanya_indirim                     0                     0               0           0                13               0                   0                 0                    0               0                  0
+      kargo_teslimat                       0                     0               0           2                 0              20                   0                 0                    0               0                  0
+      musteri_hizmetleri                   0                     0               1           0                 1               1                   6                 0                    0               1                  0
+      odeme_bankacilik                     0                     0               1           0                 0               0                   0                13                    0               0                  0
+      teknik_ariza_hizmet                  0                     0               0           0                 0               0                   0                 0                   17               0                  0
+      ulasim_seyahat                       0                     0               0           0                 0               0                   0                 0                    0              17                  0
+      urun_ariza_kalite                    0                     0               0           1                 0               0                   0                 0                    0               0                 21
+  Emre-Ahmet: ham uyum %90.0, Cohen κ = 0.889 (almost perfect), n=200
+    en çok karışan çiftler: abonelik_taahhut↔teknik_ariza_hizmet (3), fatura_ucretlendirme↔odeme_bankacilik (3), iade_iptal↔kargo_teslimat (3), iade_iptal↔kampanya_indirim (2), hesap_uygulama↔odeme_bankacilik (1), iade_iptal↔urun_ariza_kalite (1)
+    karışıklık matrisi (satır Emre / sütun Ahmet):
+      Ahmet                 abonelik_taahhut  fatura_ucretlendirme  hesap_uygulama  iade_iptal  kampanya_indirim  kargo_teslimat  musteri_hizmetleri  odeme_bankacilik  teknik_ariza_hizmet  ulasim_seyahat  urun_ariza_kalite
+      Emre                                                                                                                                                                                                                    
+      abonelik_taahhut                    24                     0               0           0                 0               1                   0                 0                    3               0                  0
+      fatura_ucretlendirme                 0                    15               0           1                 0               0                   0                 3                    0               0                  0
+      hesap_uygulama                       1                     0              14           0                 1               0                   0                 0                    0               0                  0
+      iade_iptal                           0                     0               0          19                 1               1                   0                 0                    0               0                  1
+      kampanya_indirim                     0                     0               0           1                12               0                   0                 0                    0               0                  0
+      kargo_teslimat                       0                     0               0           2                 0              20                   0                 0                    0               0                  0
+      musteri_hizmetleri                   0                     0               0           0                 1               1                   7                 0                    0               1                  0
+      odeme_bankacilik                     0                     0               1           0                 0               0                   0                13                    0               0                  0
+      teknik_ariza_hizmet                  0                     0               0           0                 0               0                   0                 0                   17               0                  0
+      ulasim_seyahat                       0                     0               0           0                 0               0                   0                 0                    0              17                  0
+      urun_ariza_kalite                    0                     0               0           0                 0               0                   0                 0                    0               0                 22
+  Mert-Ahmet: ham uyum %94.0, Cohen κ = 0.934 (almost perfect), n=200
+    en çok karışan çiftler: fatura_ucretlendirme↔odeme_bankacilik (4), iade_iptal↔kampanya_indirim (2), iade_iptal↔odeme_bankacilik (1), hesap_uygulama↔musteri_hizmetleri (1), abonelik_taahhut↔hesap_uygulama (1), iade_iptal↔urun_ariza_kalite (1)
+    karışıklık matrisi (satır Mert / sütun Ahmet):
+      Ahmet                 abonelik_taahhut  fatura_ucretlendirme  hesap_uygulama  iade_iptal  kampanya_indirim  kargo_teslimat  musteri_hizmetleri  odeme_bankacilik  teknik_ariza_hizmet  ulasim_seyahat  urun_ariza_kalite
+      Mert                                                                                                                                                                                                                    
+      abonelik_taahhut                    23                     0               0           0                 0               0                   0                 0                    0               0                  0
+      fatura_ucretlendirme                 1                    14               0           1                 0               0                   0                 3                    0               0                  0
+      hesap_uygulama                       1                     0              15           0                 0               0                   1                 0                    0               0                  0
+      iade_iptal                           0                     0               0          20                 1               0                   0                 0                    0               0                  1
+      kampanya_indirim                     0                     0               0           1                14               0                   0                 0                    0               0                  0
+      kargo_teslimat                       0                     0               0           0                 0              23                   0                 0                    0               0                  0
+      musteri_hizmetleri                   0                     0               0           0                 0               0                   6                 0                    0               0                  0
+      odeme_bankacilik                     0                     1               0           1                 0               0                   0                13                    0               0                  0
+      teknik_ariza_hizmet                  0                     0               0           0                 0               0                   0                 0                   20               0                  0
+      ulasim_seyahat                       0                     0               0           0                 0               0                   0                 0                    0              18                  0
+      urun_ariza_kalite                    0                     0               0           0                 0               0                   0                 0                    0               0                 22
+  Fleiss κ (3 etiketçi) = 0.908 (almost perfect)
+
+== Aciliyet ==
+  Emre-Mert: ham uyum %91.5, Cohen κ = 0.785 (substantial), n=200
+    yalnız ACIL/NORMAL (n=193): ham %93.8, κ = 0.830 (almost perfect)
+    en çok karışan çiftler: ACIL↔NORMAL (12), BELIRSIZ↔NORMAL (3), ACIL↔BELIRSIZ (2)
+    karışıklık matrisi (satır Emre / sütun Mert):
+      Mert      ACIL  BELIRSIZ  NORMAL
+      Emre                            
+      ACIL        40         0      12
+      BELIRSIZ     2         2       3
+      NORMAL       0         0     141
+  Emre-Ahmet: ham uyum %81.0, Cohen κ = 0.455 (moderate), n=200
+    yalnız ACIL/NORMAL (n=193): ham %82.9, κ = 0.465 (moderate)
+    en çok karışan çiftler: ACIL↔NORMAL (33), BELIRSIZ↔NORMAL (5)
+    karışıklık matrisi (satır Emre / sütun Ahmet):
+      Ahmet     ACIL  BELIRSIZ  NORMAL
+      Emre                            
+      ACIL        20         0      32
+      BELIRSIZ     0         2       5
+      NORMAL       1         0     140
+  Mert-Ahmet: ham uyum %86.5, Cohen κ = 0.531 (moderate), n=200
+    yalnız ACIL/NORMAL (n=198): ham %86.4, κ = 0.501 (moderate)
+    en çok karışan çiftler: ACIL↔NORMAL (27)
+    karışıklık matrisi (satır Mert / sütun Ahmet):
+      Ahmet     ACIL  BELIRSIZ  NORMAL
+      Mert                            
+      ACIL        18         0      24
+      BELIRSIZ     0         2       0
+      NORMAL       3         0     153
+  Fleiss κ (3 etiketçi) = 0.597 (moderate)
+
