@@ -4,8 +4,9 @@
         tfidf=PATH ana='GLOB' gce='GLOB' ...
 
 - Her model `ad=yol` olarak verilir; yol bir glob olabilir (çok seed'li plan). Çok seed'li planda her
-  bootstrap örneğinde seed'lerin ortalaması alınır; böylece aralık hem örneklem hem seed belirsizliğini taşır.
-- Ölçüt: makro F1 (10 sınıf, musteri_hizmetleri hariç) ve doğruluk. Aynı yeniden örnekler bütün modellerde
+  bootstrap örneğinde seed'lerin ortalaması alınır; aralık bu ortalamanın örneklem aralığıdır (seed'ler arası
+  oynama ayrıca "±" ile verilir).
+- Ölçüt: makro F1 (10 sınıf, musteri_hizmetleri hariç; `--sinif11` ile 11 sınıf, iki referansta da) ve doğruluk. Aynı yeniden örnekler bütün modellerde
   kullanılır (eşleşik bootstrap); her modelin ilk modele (taban) göre farkı ve farkın > 0 olma oranı raporlanır.
 - Çıktıda şikayet metni yok.
 """
@@ -45,8 +46,12 @@ def main() -> int:
     ap.add_argument("--paket", type=Path, required=True)
     ap.add_argument("--cikti", type=Path, required=True)
     ap.add_argument("--n", type=int, default=2000)
+    ap.add_argument("--sinif11", action="store_true", help="musteri_hizmetleri dahil 11 sınıf")
     ap.add_argument("modeller", nargs="+")
     a = ap.parse_args()
+    global K, IDX
+    siniflar = S10 + (["musteri_hizmetleri"] if a.sinif11 else [])
+    K, IDX = len(siniflar), {s: i for i, s in enumerate(siniflar)}
 
     modeller = {}
     for m in a.modeller:
@@ -61,11 +66,12 @@ def main() -> int:
     T = pd.read_excel(a.paket / "veri/altin_200.xlsx", sheet_name="Altin")
     idler = json.loads((a.paket / "tahminler/anahtar.json").read_text())["idler"]
     T["id"] = [idler[s - 1] for s in T["Sıra"]]
-    T = T[T.Kategori_altin != "musteri_hizmetleri"]
+    if not a.sinif11:
+        T = T[T.Kategori_altin != "musteri_hizmetleri"]
     # Referans 2: YZ test etiketi
     veri = {v["id"]: v for v in jl(a.repo / "data/processed/veri.jsonl")}
     yz = [(r["id"], r["konu"]) for r in jl(a.repo / "data/etiket/nihai.jsonl")
-          if r["bolum"] == "test" and r["konu"] != "musteri_hizmetleri" and not veri[r["id"]]["bozuk"]]
+          if r["bolum"] == "test" and (a.sinif11 or r["konu"] != "musteri_hizmetleri") and not veri[r["id"]]["bozuk"]]
     referanslar = {"insan_altin": list(zip(T.id, T.Kategori_altin)), "yz_test": yz}
 
     rng = np.random.default_rng(42)

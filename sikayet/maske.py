@@ -10,7 +10,7 @@ import re
 # Sıra önemli: geniş kalıplar (e-posta, URL, IBAN) dar kalıplardan (rakam dizileri) önce.
 _PII = [
     # Yıldızlı yazım da: sitenin yarı maskelediği adresler (e*****@gmail.com) tamamen maskelenir.
-    # Alan adında boşluklu yazım da ("K**@Yandex. Az") yakalanır.
+    # Alan adında boşluklu yazım da ("A**@Ornek. Az") yakalanır.
     ("[EPOSTA]", re.compile(r"(?<![\w.+*-])[\w.+*-]+@[\w-]+(?:\.\s?[\w-]+)+\b")),
     ("[URL]", re.compile(r"\b(?:https?://|www\.)\S+", re.IGNORECASE)),
     ("[IBAN]", re.compile(r"\bTR\s?\d{2}(?:\s?\d{4}){5}\s?\d{2}\b", re.IGNORECASE)),
@@ -19,7 +19,7 @@ _PII = [
     # Başta \b şart: aksi halde 11 haneli TC numarasının son 10 hanesi telefon sanılır.
     ("[TELEFON]", re.compile(r"(?:\+90[\s.-]?|\b0[\s.-]?|\b)\(?[2-58]\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}\b")),
     ("[TELEFON]", re.compile(r"\b444[\s.-]?\d[\s.-]?\d{3}\b")),
-    # Boşluklu rakam grupları (en az 3 grup, toplam 10+ hane): "9070 8474 2951" gibi takip no.
+    # Boşluklu rakam grupları (en az 3 grup, toplam 10+ hane): "1234 5678 9012" gibi takip no.
     ("[NO]", re.compile(r"\b\d{3,4}(?: \d{3,4}){2,}\b")),
     # 8+ haneli saf sayı: TC kimlik, sipariş/gönderi/abone no.
     ("[NO]", re.compile(r"\b\d{8,}\b")),

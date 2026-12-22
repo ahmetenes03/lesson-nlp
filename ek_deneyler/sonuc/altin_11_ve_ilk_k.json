@@ -1,0 +1,47 @@
+{
+ "konu_altin": {
+  "tfidf_zayif": {
+   "seed": 1,
+   "makro_f1_10": 0.8200668149382686,
+   "makro_f1_11": 0.731795204722404,
+   "musteri_hizmetleri_tahmin": 0
+  },
+  "tfidf_yz": {
+   "seed": 1,
+   "makro_f1_10": 0.8393110525459152,
+   "makro_f1_11": 0.8089409556731514,
+   "musteri_hizmetleri_tahmin": 18
+  },
+  "berturk": {
+   "seed": 5,
+   "makro_f1_10": 0.7874005245973007,
+   "makro_f1_11": 0.703586337381663,
+   "musteri_hizmetleri_tahmin": 0
+  },
+  "berturk_gce": {
+   "seed": 5,
+   "makro_f1_10": 0.7942700300773395,
+   "makro_f1_11": 0.7098582043706907,
+   "musteri_hizmetleri_tahmin": 0
+  },
+  "xlmr_large": {
+   "seed": 5,
+   "makro_f1_10": 0.8051062992500664,
+   "makro_f1_11": 0.7201160444716511,
+   "musteri_hizmetleri_tahmin": 0
+  }
+ },
+ "aciliyet_ilk_k": {
+  "n": 198,
+  "acil": 42,
+  "ilk_k_acil": {
+   "5": 5,
+   "10": 10,
+   "15": 15,
+   "20": 17,
+   "30": 19,
+   "42": 24,
+   "60": 30
+  }
+ }
+}

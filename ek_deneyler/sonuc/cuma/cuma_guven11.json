@@ -1,0 +1,110 @@
+{
+ "modeller": {
+  "berturk_ana": 5,
+  "tfidf_temel": 1,
+  "berturk_yz_egitim": 5
+ },
+ "n_bootstrap": 2000,
+ "insan_altin": {
+  "n": 200,
+  "eksik": 0,
+  "modeller": {
+   "berturk_ana": {
+    "makro_f1": 0.7035863373816629,
+    "seed_ss": 0.012286761804320806,
+    "dogruluk": 0.768,
+    "ga95": [
+     0.650873860737675,
+     0.7457535706233498
+    ],
+    "fark_berturk_ana": 0.0,
+    "fark_berturk_ana_ga95": [
+     0.0,
+     0.0
+    ],
+    "fark_berturk_ana_pozitif_oran": 0.0
+   },
+   "tfidf_temel": {
+    "makro_f1": 0.731795204722404,
+    "seed_ss": 0.0,
+    "dogruluk": 0.8,
+    "ga95": [
+     0.6775518445867607,
+     0.7768947029360717
+    ],
+    "fark_berturk_ana": 0.02820886734074113,
+    "fark_berturk_ana_ga95": [
+     -0.004263641991692607,
+     0.0634977827410085
+    ],
+    "fark_berturk_ana_pozitif_oran": 0.9525
+   },
+   "berturk_yz_egitim": {
+    "makro_f1": 0.8461927792908345,
+    "seed_ss": 0.00949326367549932,
+    "dogruluk": 0.8549999999999999,
+    "ga95": [
+     0.7897617968153098,
+     0.8879239582151761
+    ],
+    "fark_berturk_ana": 0.1426064419091716,
+    "fark_berturk_ana_ga95": [
+     0.08128984249784044,
+     0.2044871942068241
+    ],
+    "fark_berturk_ana_pozitif_oran": 1.0
+   }
+  }
+ },
+ "yz_test": {
+  "n": 945,
+  "eksik": 0,
+  "modeller": {
+   "berturk_ana": {
+    "makro_f1": 0.7098919091314422,
+    "seed_ss": 0.006276974358327008,
+    "dogruluk": 0.7841269841269841,
+    "ga95": [
+     0.6875012031139184,
+     0.7299507076831634
+    ],
+    "fark_berturk_ana": 0.0,
+    "fark_berturk_ana_ga95": [
+     0.0,
+     0.0
+    ],
+    "fark_berturk_ana_pozitif_oran": 0.0
+   },
+   "tfidf_temel": {
+    "makro_f1": 0.7448003731470952,
+    "seed_ss": 0.0,
+    "dogruluk": 0.817989417989418,
+    "ga95": [
+     0.7237286266650085,
+     0.7654122381196209
+    ],
+    "fark_berturk_ana": 0.03490846401565306,
+    "fark_berturk_ana_ga95": [
+     0.01908956050370237,
+     0.05028754961446283
+    ],
+    "fark_berturk_ana_pozitif_oran": 1.0
+   },
+   "berturk_yz_egitim": {
+    "makro_f1": 0.84356970003646,
+    "seed_ss": 0.005819715521601877,
+    "dogruluk": 0.8649735449735451,
+    "ga95": [
+     0.8155640878103005,
+     0.8666604546764762
+    ],
+    "fark_berturk_ana": 0.13367779090501786,
+    "fark_berturk_ana_ga95": [
+     0.10326406578345171,
+     0.16142253703994272
+    ],
+    "fark_berturk_ana_pozitif_oran": 1.0
+   }
+  }
+ }
+}

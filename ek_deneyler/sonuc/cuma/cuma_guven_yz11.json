@@ -1,0 +1,110 @@
+{
+ "modeller": {
+  "tfidf_yz_egitim": 1,
+  "berturk_yz_egitim": 5,
+  "tfidf_temel": 1
+ },
+ "n_bootstrap": 2000,
+ "insan_altin": {
+  "n": 200,
+  "eksik": 0,
+  "modeller": {
+   "tfidf_yz_egitim": {
+    "makro_f1": 0.8089409556731514,
+    "seed_ss": 0.0,
+    "dogruluk": 0.83,
+    "ga95": [
+     0.7418706457172366,
+     0.8627291007327845
+    ],
+    "fark_tfidf_yz_egitim": 0.0,
+    "fark_tfidf_yz_egitim_ga95": [
+     0.0,
+     0.0
+    ],
+    "fark_tfidf_yz_egitim_pozitif_oran": 0.0
+   },
+   "berturk_yz_egitim": {
+    "makro_f1": 0.8461927792908345,
+    "seed_ss": 0.00949326367549932,
+    "dogruluk": 0.8549999999999999,
+    "ga95": [
+     0.7897617968153098,
+     0.8879239582151761
+    ],
+    "fark_tfidf_yz_egitim": 0.03725182361768309,
+    "fark_tfidf_yz_egitim_ga95": [
+     -0.014072243376157641,
+     0.0908611595216675
+    ],
+    "fark_tfidf_yz_egitim_pozitif_oran": 0.917
+   },
+   "tfidf_temel": {
+    "makro_f1": 0.731795204722404,
+    "seed_ss": 0.0,
+    "dogruluk": 0.8,
+    "ga95": [
+     0.6775518445867607,
+     0.7768947029360717
+    ],
+    "fark_tfidf_yz_egitim": -0.07714575095074738,
+    "fark_tfidf_yz_egitim_ga95": [
+     -0.14041869802531673,
+     -0.007312358672111336
+    ],
+    "fark_tfidf_yz_egitim_pozitif_oran": 0.0165
+   }
+  }
+ },
+ "yz_test": {
+  "n": 945,
+  "eksik": 0,
+  "modeller": {
+   "tfidf_yz_egitim": {
+    "makro_f1": 0.8286334982059507,
+    "seed_ss": 0.0,
+    "dogruluk": 0.8592592592592593,
+    "ga95": [
+     0.7969738328400497,
+     0.8553675448718858
+    ],
+    "fark_tfidf_yz_egitim": 0.0,
+    "fark_tfidf_yz_egitim_ga95": [
+     0.0,
+     0.0
+    ],
+    "fark_tfidf_yz_egitim_pozitif_oran": 0.0
+   },
+   "berturk_yz_egitim": {
+    "makro_f1": 0.84356970003646,
+    "seed_ss": 0.005819715521601877,
+    "dogruluk": 0.8649735449735451,
+    "ga95": [
+     0.8155640878103005,
+     0.8666604546764762
+    ],
+    "fark_tfidf_yz_egitim": 0.014936201830509366,
+    "fark_tfidf_yz_egitim_ga95": [
+     -0.009019662483867041,
+     0.03937982475863688
+    ],
+    "fark_tfidf_yz_egitim_pozitif_oran": 0.8735
+   },
+   "tfidf_temel": {
+    "makro_f1": 0.7448003731470952,
+    "seed_ss": 0.0,
+    "dogruluk": 0.817989417989418,
+    "ga95": [
+     0.7237286266650085,
+     0.7654122381196209
+    ],
+    "fark_tfidf_yz_egitim": -0.08383312505885543,
+    "fark_tfidf_yz_egitim_ga95": [
+     -0.11448177444384047,
+     -0.05126788030437047
+    ],
+    "fark_tfidf_yz_egitim_pozitif_oran": 0.0
+   }
+  }
+ }
+}

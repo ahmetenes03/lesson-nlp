@@ -13,7 +13,7 @@ T["id"] = [ids[s - 1] for s in T["Sıra"]]
 T10 = T[T.Kategori_altin != "musteri_hizmetleri"].copy()
 S10 = sorted(T10.Kategori_altin.unique()); S11 = sorted(T.Kategori_altin.unique())
 modeller = {"tfidf": jl(tf_yol), "berturk_cpu_L256": jl(cpu_yol)}
-for p in sorted(Path(gpu_dir).glob("berturk_metin_markasiz_L512_*_s?/test_tahmin.jsonl")):
+for p in sorted(Path(gpu_dir).glob("berturk_metin_markasiz_L512_yz_ce_s?/test_tahmin.jsonl")  # ce only; *_s? also matched gce and overwrote it):
     modeller["gpu_" + p.parent.name.split("_")[-1]] = jl(p)
 y = T10.Kategori_altin.values; tf_dog = (T10.id.map(modeller["tfidf"]).values == y)
 out = {}

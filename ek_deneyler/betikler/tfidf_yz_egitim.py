@@ -68,8 +68,8 @@ def main(argv=None) -> int:
     eksik = [v["id"] for v in tr if v["id"] not in yz]
     if eksik:
         print(f"UYARI: {len(eksik)} train kaydının YZ etiketi yok; bu kayıtlar YZ eğitiminden çıkarıldı.")
-    dv = [v for v in veri.values() if v["bolum"] == "dev" and v["id"] in yz]
-    te = [v for v in veri.values() if v["bolum"] == "test" and v["id"] in yz]
+    dv = [v for v in veri.values() if v["bolum"] == "dev" and v["id"] in yz and not v["bozuk"]]
+    te = [v for v in veri.values() if v["bolum"] == "test" and v["id"] in yz and not v["bozuk"]]
     X = lambda rs: [r["metin_markasiz"] for r in rs]  # noqa: E731
 
     siniflar11 = sorted({yz[v["id"]]["konu"] for v in te})
@@ -127,8 +127,11 @@ def main(argv=None) -> int:
         y11, [tahminler["zayif"][i] for i, _ in altin], [tahminler["yz"][i] for i, _ in altin], siniflar11)
 
     # Urgency: train on AI train urgency labels
+    # BELIRSIZ is excluded from training and selection, as in sikayet/aciliyet.py
     acil = lambda r: int(yz[r["id"]]["aciliyet"] == "ACIL")  # noqa: E731
-    tr_a = [v for v in tr if v["id"] in yz]
+    net = lambda rs: [v for v in rs if v["id"] in yz and yz[v["id"]]["aciliyet"] != "BELIRSIZ"]  # noqa: E731
+    tr_a = net(tr)
+    dv = net(dv)
     secim = {}
     for C in C_ADAYLARI:
         m = TfidfLR(C).fit(X(tr_a), [acil(v) for v in tr_a])

@@ -1,0 +1,9 @@
+| Model (koşu) | Altın (3 kişi) (n=193) | Yalnız Emre (n=190) | Yalnız Mert (n=194) | Yalnız Ahmet (n=193) | Emre = Mert (n=176) |
+|---|---|---|---|---|---|
+| TF-IDF + LR (zayıf etiket) (1) | 0.820 | 0.827 | 0.816 | 0.831 | 0.848 |
+| BERTurk (ana) (5) | 0.787 | 0.786 | 0.785 | 0.803 | 0.812 |
+| BERTurk, TF-IDF ayıklaması (462) (5) | 0.820 | 0.825 | 0.817 | 0.833 | 0.848 |
+| BERTurk, rastgele 462 (3 çekiliş) (15) | 0.786 | 0.791 | 0.782 | 0.800 | 0.814 |
+| BERTurk, LLM ayıklaması (1377) (5) | 0.853 | 0.842 | 0.846 | 0.868 | 0.871 |
+| BERTurk, rastgele 1377 (3 çekiliş) (15) | 0.788 | 0.797 | 0.786 | 0.802 | 0.819 |
+| BERTurk, YZ eğitim etiketi (5) | 0.863 | 0.869 | 0.866 | 0.858 | 0.900 |

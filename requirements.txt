@@ -8,6 +8,8 @@ pytest==9.1.1
 numpy==2.5.5
 scipy==1.18.1
 scikit-learn==1.9.1
+# Ek deneylerin değerlendirme betikleri (ek_deneyler/)
+pandas==3.1.2
 # Transformer ince ayarı (BERTurk, XLM-R)
 # regex sabit: daha yeni sürümlerin DLL'i Windows Uygulama Denetimi tarafından engelleniyor (2026-11-29)
 regex==2025.11.3

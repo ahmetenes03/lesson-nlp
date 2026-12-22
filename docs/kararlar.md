@@ -59,3 +59,21 @@
 - **Neden:** İlk BERTurk koşusunun sınırları (256 token ile metinlerin %29,5'inin kesilmesi, tek seed, zayıf etiketle epoch seçimi, K-10 öncesi metin) CPU süresinden kaynaklanıyordu. GPU'da bir koşu dakikalar sürüyor. GCE ve büyük model, ana bulguyu (güçlü modelin etiket gürültüsünü ezberlemesi) doğrudan sınıyor.
 - **Veri:** GPU makinesine yalnızca `sikayet.paketle` paketi (maskeli gövde, bölüm, zayıf etiket, YZ konu/aciliyet; ham metin ve marka yok) elden taşınır. Testli.
 - **Reddedilen:** Türkçe bir LLM'i (7-8B, QLoRA) sınıflandırıcı olarak ince ayarlamak — öneri kapsamının (TF-IDF ↔ BERTurk) dışında ve süreye sığmıyor; Colab (veriyi dış servise taşır).
+
+## K-12 · 2026-12-16 · Altın set: 3 ekip üyesi, kör örneklem, çoğunluk oyu
+- **Karar:** Testten seçilen 200 kayıtlık kör örneklemi (`sikayet.insan ornekle`, seed 42, YZ konusuna göre katmanlı) üç ekip üyesi (Emre, Mert, Ahmet) etiketledi. Ahmet etiketlerken YZ önerilerinden yararlandı (`data/etiket/insan/kisi3_kaynak.json`); bu, üretken YZ beyanında yazılır. Excel'de yalnızca sıra no ve maskeli metin vardı; YZ etiketi, kaynak ve marka yoktu. Altın etiket çoğunluk oyudur. Üç kişinin farklı dediği 2 kayıt (#62, #88) toplantıda uzlaştırıldı. Model tahminleri altın sete bakılarak değiştirilmedi.
+- **Neden:** Dev/test etiketleri YZ taslağıdır (K-6). Öneri metni insan etiketi ve etiketleyiciler arası uyum istiyor.
+- **Sonuç:** İnsan–insan uyumu yalnızca Emre–Mert çiftinden ölçülür: konu κ 0,900; aciliyet κ ilk turda 0,655, Emre 14 BELIRSIZ etiketini NORMAL'e çevirdikten sonra 0,785. Bağımsız tur (0,655) birincil değer olarak verilir.
+- **Duyarlılık:** Bütün skorlar tek tek etiketçilere göre de hesaplandı; sıralama ve bulgular değişmedi (`docs/sonuclar.md` §3.1b).
+- **Sınır:** n=200 olduğu için güven aralıkları geniş (±4–6 puan). Altın setteki 4 kaydın (#9, #65, #82, #124) metninde maskeleme izi var; bu metinler rapora alıntılanmaz.
+
+## K-13 · 2026-12-17 · Ek deneyler (4090) repoya metinsiz olarak eklenir; seçimler dev-YZ ile
+- **Karar:** 17 Aralık ek deneylerinin (güven aralıkları, gürültü izleme, etiket ayıklama, aciliyet için BERTurk, yerel LLM sıfır atış) betikleri ve metinsiz sonuçları `ek_deneyler/` altına eklendi. Metin içeren dosyalar (`*.jsonl`, `*.xlsx`, maskeleme taraması id listesi) eklenmedi. TF-IDF'in C değeri artık BERTurk ile aynı protokolle, dev-YZ'ye göre seçiliyor. Eski koşu (C zayıf dev'e göre) 0,819 / 0,815 veriyordu; yenisi 0,827 / 0,820. Bulgular değişmedi.
+- **Neden:** Rapordaki her sayı repodan yeniden üretilebilmeli.
+- **Sınır:** Betiklerdeki yollar 4090'daki klasör düzenine göre yazıldı (`ek_deneyler/README.md`).
+
+## K-14 · 2026-12-17 · Eğitim setinin tamamı YZ ile etiketlendi (deney)
+- **Karar:** Train'deki 4.402 kayıt, dev/test ile aynı yönerge ve istemle Claude Sonnet'e etiketletildi (kullanıcı onayıyla; maskeli metin). TF-IDF bu etiketle aynı protokolle yeniden eğitildi. Değerlendirme yalnızca insan altın setinde geçerli sayılır, çünkü YZ test etiketi aynı kaynaktan geliyor.
+- **Sonuç:** Altın sette 10 sınıf: 0,820 → 0,839 (anlamlı değil). 11 sınıf: 0,732 → 0,809 (anlamlı). Aciliyet AP değişmedi (0,699).
+- **Neden:** Zayıf etiketin yaklaşık %24'ü hatalı ve `musteri_hizmetleri` sınıfının eğitim örneği yok. YZ etiketi ucuz bir alternatif.
+- **Reddedilen:** Ana sonuçları YZ eğitim etiketine göre değiştirmek. Projenin konusu zayıf etiketle karşılaştırma; bu deney ek bulgu olarak raporlanır. BERTurk eğitimi 4090'da yapıldı (18 Aralık): altın 0,863 / 11 sınıf 0,846; YZ etiketli TF-IDF'e farkı anlamlı değil (`ek_deneyler/sonuc/cuma/`).
