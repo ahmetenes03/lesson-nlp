@@ -26,7 +26,7 @@ FONT = "font-family='Segoe UI, Helvetica, Arial, sans-serif'"
 MAIN = [
     # label, AI test, gold
     ("TF-IDF + LR (zayıf etiket)", 0.827, 0.820),           # ek_deneyler/NOTLAR.md §3, sonuc/tfidf/temel
-    ("TF-IDF + LR (YZ etiketi)", 0.8625, 0.839),             # ek_deneyler/sonuc/tfidf_yz_egitim/metrikler.json
+    ("TF-IDF + LR (YZ etiketi)", 0.862, 0.839),             # ek_deneyler/sonuc/tfidf_yz_egitim/metrikler.json
     ("BERTurk (YZ etiketi, 5 seed)", 0.866, 0.863),          # ek_deneyler/sonuc/cuma/cuma_guven.txt
     ("BERTurk (5 seed)", 0.788, 0.787),                     # docs/gpu_ozet.md, sonuc/guven.json
     ("BERTurk + GCE (5 seed)", 0.794, 0.794),               # docs/gpu_ozet.md, sonuc/guven.json
@@ -197,7 +197,7 @@ def main() -> None:
         "Mavi: YZ test etiketi (n=929) · Turuncu: altın set (n=193). BERTurk/XLM-R: 5 seed ortalaması.",
         MAIN, [("YZ test etiketi", BLUE), ("Altın set", ORANGE)],
         0.70, 0.88, [0.70, 0.74, 0.78, 0.82, 0.86], pct, "1_ana_sonuc.svg",
-        note="YZ etiketiyle eğitilen modellerin YZ test skoru iyimser: eğitim ve test etiketi aynı kaynaktan (Claude). Rastgele çıkarma: TF-IDF ayıklamasıyla aynı sınıf/sayıda, 3 çekiliş × 5 seed.",
+        note="YZ etiketli modellerin YZ test skoru iyimserdir: eğitim ve test etiketi aynı kaynaktan (Claude).",
     )
 
     yz = json.loads((ROOT / "ek_deneyler/sonuc/tfidf_yz_egitim/metrikler.json").read_text(encoding="utf-8"))
@@ -234,7 +234,7 @@ def main() -> None:
         "Site etiketinin yanlış olduğu 205 test kaydında modelin yanlış (zayıf) etiketi tahmin etme yüzdesi.",
         NOISE, [("Zayıf etikete giden (%)", BLUE)],
         0, 70, [0, 10, 20, 30, 40, 50, 60, 70], lambda v: f"%{v:.0f}".replace(".", ","), "6_gurultu_izleme.svg",
-        note="Düşük daha iyi. İki etiket aynıyken tüm modellerin doğruluğu ~%95.",
+        note="Düşük daha iyi. İki etiket aynıyken zayıf etiketli modellerin doğruluğu ~%95.",
     )
     ilk = json.loads((ROOT / "ek_deneyler/sonuc/altin_11_ve_ilk_k.json").read_text(encoding="utf-8"))["aciliyet_ilk_k"]["ilk_k_acil"]
     grouped_hbar(

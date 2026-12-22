@@ -35,6 +35,12 @@ Konu sınıflandırma, makro-F1. "Altın" = 200 test kaydında üç ekip üyesin
 
 - Ayrıntı: [docs/sonuclar.md](docs/sonuclar.md), GPU özeti [docs/gpu_ozet.md](docs/gpu_ozet.md), ek deneyler [ek_deneyler/](ek_deneyler/README.md).
 
+## Örnek girdi ve çıktı
+
+Metinler uydurmadır; çıktılar eğitilmiş TF-IDF + LR modellerinindir (`ek_deneyler/sonuc/ornek_tahmin.json`).
+
+![Örnek girdi ve çıktı](docs/sekiller/9_ornek_girdi_cikti.svg)
+
 ## Veri bu repoda yok (bilerek)
 
 Şikayet metinleri gerçek kişilerin yazdığı metinlerdir. Ham veri, kişisel veri içeren dosyalar ve model ağırlıkları **git'e girmez** (`data/`, `outputs/`, `models/`, `paylasim/` `.gitignore`'da). Eğitim için gereken maskeli veri paketi ekip içinde **elden** (USB / yerel ağ) paylaşılır; GitHub'a, açık bir Drive linkine ya da herhangi bir dış servise konmaz.

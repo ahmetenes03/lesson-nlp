@@ -1,0 +1,90 @@
+[
+ {
+  "metin": "Kargom on gündür dağıtım şubesinde bekliyor, takip numaram 1234 5678 9012. Kurye kapıya hiç gelmedi ama sistemde adreste bulunamadı yazıyor.",
+  "maskeli": "Kargom on gündür dağıtım şubesinde bekliyor, takip numaram [NO]. Kurye kapıya hiç gelmedi ama sistemde adreste bulunamadı yazıyor.",
+  "bek_konu": "kargo_teslimat",
+  "bek_ac": "NORMAL",
+  "yz": "kargo_teslimat",
+  "guven": 0.976,
+  "zayif": "kargo_teslimat",
+  "skor": 0.045,
+  "ac": "NORMAL"
+ },
+ {
+  "metin": "Aldığım ayakkabıyı iki hafta önce geri gönderdim. İade onaylandı ama param hâlâ hesabıma yatmadı.",
+  "maskeli": "Aldığım ayakkabıyı iki hafta önce geri gönderdim. İade onaylandı ama param hâlâ hesabıma yatmadı.",
+  "bek_konu": "iade_iptal",
+  "bek_ac": "NORMAL",
+  "yz": "iade_iptal",
+  "guven": 0.538,
+  "zayif": "iade_iptal",
+  "skor": 0.12,
+  "ac": "NORMAL"
+ },
+ {
+  "metin": "Kartımdan şu anda bilgim dışında art arda para çekiliyor. Bankaya ulaşamıyorum, kartımı hemen kapatın, param gidiyor!",
+  "maskeli": "Kartımdan şu anda bilgim dışında art arda para çekiliyor. Bankaya ulaşamıyorum, kartımı hemen kapatın, param gidiyor!",
+  "bek_konu": "odeme_bankacilik",
+  "bek_ac": "ACIL",
+  "yz": "odeme_bankacilik",
+  "guven": 0.907,
+  "zayif": "odeme_bankacilik",
+  "skor": 0.473,
+  "ac": "ACIL"
+ },
+ {
+  "metin": "Üç gündür evde internet yok. Arıza kaydı açtım, her aradığımda yarın düzelecek diyorlar.",
+  "maskeli": "Üç gündür evde internet yok. Arıza kaydı açtım, her aradığımda yarın düzelecek diyorlar.",
+  "bek_konu": "teknik_ariza_hizmet",
+  "bek_ac": "NORMAL",
+  "yz": "teknik_ariza_hizmet",
+  "guven": 0.803,
+  "zayif": "teknik_ariza_hizmet",
+  "skor": 0.212,
+  "ac": "NORMAL"
+ },
+ {
+  "metin": "Bu ay faturam geçen ayın iki katı geldi. Kullanmadığım bir hizmet için ek ücret yazılmış, düzeltilmesini istiyorum.",
+  "maskeli": "Bu ay faturam geçen ayın iki katı geldi. Kullanmadığım bir hizmet için ek ücret yazılmış, düzeltilmesini istiyorum.",
+  "bek_konu": "fatura_ucretlendirme",
+  "bek_ac": "NORMAL",
+  "yz": "fatura_ucretlendirme",
+  "guven": 0.681,
+  "zayif": "fatura_ucretlendirme",
+  "skor": 0.208,
+  "ac": "NORMAL"
+ },
+ {
+  "metin": "Uygulamadaki üyeliğimi iptal edemiyorum, her ay kartımdan ücret almaya devam ediyorlar.",
+  "maskeli": "Uygulamadaki üyeliğimi iptal edemiyorum, her ay kartımdan ücret almaya devam ediyorlar.",
+  "bek_konu": "abonelik_taahhut",
+  "bek_ac": "NORMAL",
+  "yz": "abonelik_taahhut",
+  "guven": 0.545,
+  "zayif": "hesap_uygulama",
+  "skor": 0.158,
+  "ac": "NORMAL"
+ },
+ {
+  "metin": "Yeni aldığım buzdolabı bir haftada bozuldu, soğutmuyor. Servis geldi ama parça yok deyip gitti.",
+  "maskeli": "Yeni aldığım buzdolabı bir haftada bozuldu, soğutmuyor. Servis geldi ama parça yok deyip gitti.",
+  "bek_konu": "urun_ariza_kalite",
+  "bek_ac": "NORMAL",
+  "yz": "urun_ariza_kalite",
+  "guven": 0.888,
+  "zayif": "urun_ariza_kalite",
+  "skor": 0.23,
+  "ac": "NORMAL"
+ },
+ {
+  "metin": "Müşteri temsilcisi telefonda benimle alay etti ve konuşmanın ortasında yüzüme kapattı.",
+  "maskeli": "Müşteri temsilcisi telefonda benimle alay etti ve konuşmanın ortasında yüzüme kapattı.",
+  "bek_konu": "musteri_hizmetleri",
+  "bek_ac": "NORMAL",
+  "yz": "musteri_hizmetleri",
+  "guven": 0.56,
+  "zayif": "kampanya_indirim",
+  "skor": 0.053,
+  "ac": "NORMAL"
+ }
+]
